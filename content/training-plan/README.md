@@ -29,11 +29,13 @@ Commit the rebuilt PDF with the source change.
 `figures/curl-up.png`, `side-plank-knees.png` and `bird-dog.png` were generated on Dec 18, 2026
 with OpenAI `gpt-image-2.5-flare` (prompts in the `.json` sidecars, generator in
 `/home/upstate/scripts/brits-imagegen/` on the droplet), checked against Josiah's cues, trimmed
-and palette-reduced. They show technique, so a Brits trainer or Josiah signs them off before the
-page goes live.
+and palette-reduced. Reviewed against Josiah's cues and approved Dec 18, 2026 (Johnny, on
+Jerry's call).
 
-## Open before launch
+## Decisions
 
-- Josiah signs off the three warm-up figures.
-- Olly confirms the free day pass on the last page is a real offer. The site sells day passes,
-  so if he says no, delete that page and its contents link, then rebuild.
+- Dec 18, 2026: the free day pass page from Josiah's draft is out. The site sells day passes,
+  and the front desk would have to honor a free one. If Olly approves the offer, restore the page
+  from git history (commit 44a7789e) and its contents link, then rebuild.
+- Dec 18, 2026: page 10 adds the long-gap rule the planner uses: more than four weeks away
+  starts a new block at Week 1 with the last successful weights.

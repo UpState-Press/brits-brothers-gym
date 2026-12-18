@@ -44,8 +44,8 @@ export function TrainingPlanPage() {
               The Brits Brothers Training Plan
             </h1>
             <p className="text-[#a7a7ad] text-xl leading-relaxed" style={bodyStyle}>
-              Push, Pull and Legs, built around the equipment on our floor. Twelve pages that tell you where to start,
-              how hard to work and when to add weight.
+              Push, Pull and Legs, built around the equipment on our floor. It tells you where to start, how hard to
+              work and when to add weight.
             </p>
           </div>
         </header>
