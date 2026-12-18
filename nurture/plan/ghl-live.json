@@ -1,0 +1,11 @@
+{
+  "synced": "2026-12-18",
+  "by": "Duncan (via Johnny 5)",
+  "note": "sha256 of nurture/plan/dist/emailN.body.html as pasted into the GHL workflow UpState | Training Plan Nurture",
+  "emails": {
+    "email1": "8e5afbcf0eea23ad0911bbbdba3b6e27aeea1837704baeeed2ebabf89183563d",
+    "email2": "898832df2cdf37b81be4a2ccc3472df7ac3ccbe2cf0b65170dab41354d9a003b",
+    "email3": "fff15fcaaba1c19d955eff751547c1eb748b1a8650fd24dccbe148a9a1937a0c",
+    "email4": "562d2469e4f4ba323dcda8b2ef028ea24c450e3ec13759d2cf6fb318c45506af"
+  }
+}
