@@ -114,3 +114,6 @@ export const hitGoals = (t, overrides = {}) => ({
   sets: t.goals.map((g) => [overrides.w ?? g.w ?? overrides.start ?? 100, overrides.n ?? g.n, overrides.r ?? t.effort]),
   ready: overrides.ready ?? true,
 })
+
+// Used by planner/demo/build-demo.mjs to seed a demo member with real saved rows.
+export { member as memberContext }

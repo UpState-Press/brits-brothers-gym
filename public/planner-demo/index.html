@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brits Brothers | Workout planner (demo)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://use.typekit.net/flu3mly.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap">
+<script>
+// Demo stand-in for the planner server (planner/prototype/server.cjs). Profiles live in this browser only.
+(() => {
+  const KEY = 'brits_planner_demo_v1'
+  const SEED = {"sessions":[{"id":"2027-01-04/1/0","date":"2027-01-04","day":0,"level":1,"rows":[{"choices":["Cybex chest press"],"sizes":[3],"name":"Cybex chest press","count":3,"min":8,"max":12,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"100","n":"10","r":"3"},{"w":"100","n":"10","r":"3"},{"w":"100","n":"10","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":8},{"w":null,"n":8},{"w":null,"n":8}],"week":1,"effort":3,"required":[8,8,8],"priorTop":false,"first":[{"w":"100","n":"10","r":"3"},{"w":"100","n":"10","r":"3"},{"w":"100","n":"10","r":"3"}],"fallback":null},{"choices":["Viking press"],"sizes":[3],"name":"Viking press","count":3,"min":8,"max":12,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"70","n":"10","r":"3"},{"w":"70","n":"10","r":"3"},{"w":"70","n":"10","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":8},{"w":null,"n":8},{"w":null,"n":8}],"week":1,"effort":3,"required":[8,8,8],"priorTop":false,"first":[{"w":"70","n":"10","r":"3"},{"w":"70","n":"10","r":"3"},{"w":"70","n":"10","r":"3"}],"fallback":null},{"choices":["Dumbbell incline press"],"sizes":[3],"name":"Dumbbell incline press","count":3,"min":8,"max":12,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"40","n":"10","r":"3"},{"w":"40","n":"10","r":"3"},{"w":"40","n":"10","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":8},{"w":null,"n":8},{"w":null,"n":8}],"week":1,"effort":3,"required":[8,8,8],"priorTop":false,"first":[{"w":"40","n":"10","r":"3"},{"w":"40","n":"10","r":"3"},{"w":"40","n":"10","r":"3"}],"fallback":null},{"choices":["Cable lateral raise","Dumbbell lateral raise"],"sizes":[2,3],"name":"Cable lateral raise","count":2,"min":12,"max":20,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"15","n":"14","r":"3"},{"w":"15","n":"14","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":12},{"w":null,"n":12}],"week":1,"effort":3,"required":[12,12],"priorTop":false,"first":[{"w":"15","n":"14","r":"3"},{"w":"15","n":"14","r":"3"}],"fallback":null},{"choices":["Pressdown"],"sizes":[2],"name":"Pressdown","count":2,"min":10,"max":15,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"50","n":"12","r":"3"},{"w":"50","n":"12","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":10},{"w":null,"n":10}],"week":1,"effort":3,"required":[10,10],"priorTop":false,"first":[{"w":"50","n":"12","r":"3"},{"w":"50","n":"12","r":"3"}],"fallback":null}]},{"id":"2027-01-11/1/0","date":"2027-01-11","day":0,"level":1,"rows":[{"choices":["Cybex chest press"],"sizes":[3],"name":"Cybex chest press","count":3,"min":8,"max":12,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"100","n":"11","r":"2"},{"w":"100","n":"11","r":"2"},{"w":"100","n":"11","r":"2"}],"ready":true,"note":"","goals":[{"w":100,"n":11},{"w":100,"n":11},{"w":100,"n":11}],"week":2,"effort":2,"required":[10,10,10],"priorTop":false,"first":[{"w":"100","n":"10","r":"3"},{"w":"100","n":"10","r":"3"},{"w":"100","n":"10","r":"3"}],"second":[{"w":"100","n":"11","r":"2"},{"w":"100","n":"11","r":"2"},{"w":"100","n":"11","r":"2"}],"fallback":null},{"choices":["Viking press"],"sizes":[3],"name":"Viking press","count":3,"min":8,"max":12,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"70","n":"11","r":"2"},{"w":"70","n":"11","r":"2"},{"w":"70","n":"11","r":"2"}],"ready":true,"note":"","goals":[{"w":70,"n":11},{"w":70,"n":11},{"w":70,"n":11}],"week":2,"effort":2,"required":[10,10,10],"priorTop":false,"first":[{"w":"70","n":"10","r":"3"},{"w":"70","n":"10","r":"3"},{"w":"70","n":"10","r":"3"}],"second":[{"w":"70","n":"11","r":"2"},{"w":"70","n":"11","r":"2"},{"w":"70","n":"11","r":"2"}],"fallback":null},{"choices":["Dumbbell incline press"],"sizes":[3],"name":"Dumbbell incline press","count":3,"min":8,"max":12,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"40","n":"11","r":"2"},{"w":"40","n":"11","r":"2"},{"w":"40","n":"11","r":"2"}],"ready":true,"note":"","goals":[{"w":40,"n":11},{"w":40,"n":11},{"w":40,"n":11}],"week":2,"effort":2,"required":[10,10,10],"priorTop":false,"first":[{"w":"40","n":"10","r":"3"},{"w":"40","n":"10","r":"3"},{"w":"40","n":"10","r":"3"}],"second":[{"w":"40","n":"11","r":"2"},{"w":"40","n":"11","r":"2"},{"w":"40","n":"11","r":"2"}],"fallback":null},{"choices":["Cable lateral raise","Dumbbell lateral raise"],"sizes":[2,3],"name":"Cable lateral raise","count":2,"min":12,"max":20,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"15","n":"15","r":"2"},{"w":"15","n":"15","r":"2"}],"ready":true,"note":"","goals":[{"w":15,"n":15},{"w":15,"n":15}],"week":2,"effort":2,"required":[14,14],"priorTop":false,"first":[{"w":"15","n":"14","r":"3"},{"w":"15","n":"14","r":"3"}],"second":[{"w":"15","n":"15","r":"2"},{"w":"15","n":"15","r":"2"}],"fallback":null},{"choices":["Pressdown"],"sizes":[2],"name":"Pressdown","count":2,"min":10,"max":15,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"50","n":"13","r":"2"},{"w":"50","n":"13","r":"2"}],"ready":true,"note":"","goals":[{"w":50,"n":13},{"w":50,"n":13}],"week":2,"effort":2,"required":[12,12],"priorTop":false,"first":[{"w":"50","n":"12","r":"3"},{"w":"50","n":"12","r":"3"}],"second":[{"w":"50","n":"13","r":"2"},{"w":"50","n":"13","r":"2"}],"fallback":null}]},{"id":"2027-01-06/1/1","date":"2027-01-06","day":1,"level":1,"rows":[{"choices":["Pulldown","Assisted pull-up"],"sizes":[3],"name":"Pulldown","count":3,"min":8,"max":12,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"120","n":"10","r":"3"},{"w":"120","n":"10","r":"3"},{"w":"120","n":"10","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":8},{"w":null,"n":8},{"w":null,"n":8}],"week":1,"effort":3,"required":[8,8,8],"priorTop":false,"first":[{"w":"120","n":"10","r":"3"},{"w":"120","n":"10","r":"3"},{"w":"120","n":"10","r":"3"}],"fallback":null},{"choices":["T-bar row"],"sizes":[3],"name":"T-bar row","count":3,"min":8,"max":12,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"90","n":"10","r":"3"},{"w":"90","n":"10","r":"3"},{"w":"90","n":"10","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":8},{"w":null,"n":8},{"w":null,"n":8}],"week":1,"effort":3,"required":[8,8,8],"priorTop":false,"first":[{"w":"90","n":"10","r":"3"},{"w":"90","n":"10","r":"3"},{"w":"90","n":"10","r":"3"}],"fallback":null},{"choices":["Reverse hyper · light"],"sizes":[2,3],"name":"Reverse hyper · light","count":2,"min":10,"max":15,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"25","n":"12","r":"3"},{"w":"25","n":"12","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":10},{"w":null,"n":10}],"week":1,"effort":3,"required":[10,10],"priorTop":false,"first":[{"w":"25","n":"12","r":"3"},{"w":"25","n":"12","r":"3"}],"fallback":null},{"choices":["Reverse fly"],"sizes":[2,3],"name":"Reverse fly","count":2,"min":12,"max":20,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"15","n":"14","r":"3"},{"w":"15","n":"14","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":12},{"w":null,"n":12}],"week":1,"effort":3,"required":[12,12],"priorTop":false,"first":[{"w":"15","n":"14","r":"3"},{"w":"15","n":"14","r":"3"}],"fallback":null},{"choices":["Dumbbell curl","Specialty-bar curl"],"sizes":[2,3],"name":"Dumbbell curl","count":2,"min":8,"max":15,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"25","n":"10","r":"3"},{"w":"25","n":"10","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":8},{"w":null,"n":8}],"week":1,"effort":3,"required":[8,8],"priorTop":false,"first":[{"w":"25","n":"10","r":"3"},{"w":"25","n":"10","r":"3"}],"fallback":null},{"choices":["Farmer carry"],"sizes":[3],"name":"Farmer carry","count":3,"min":20,"max":40,"distance":true,"fixed":false,"assist":false,"step":5,"sets":[{"w":"70","n":"30","r":""},{"w":"70","n":"30","r":""},{"w":"70","n":"30","r":""}],"ready":true,"note":"","goals":[{"w":null,"n":20},{"w":null,"n":20},{"w":null,"n":20}],"week":1,"effort":3,"required":[20,20,20],"priorTop":false,"first":[{"w":"70","n":"30","r":""},{"w":"70","n":"30","r":""},{"w":"70","n":"30","r":""}],"fallback":null}]},{"id":"2027-01-13/1/1","date":"2027-01-13","day":1,"level":1,"rows":[{"choices":["Pulldown","Assisted pull-up"],"sizes":[3],"name":"Pulldown","count":3,"min":8,"max":12,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"120","n":"11","r":"2"},{"w":"120","n":"11","r":"2"},{"w":"120","n":"11","r":"2"}],"ready":true,"note":"","goals":[{"w":120,"n":11},{"w":120,"n":11},{"w":120,"n":11}],"week":2,"effort":2,"required":[10,10,10],"priorTop":false,"first":[{"w":"120","n":"10","r":"3"},{"w":"120","n":"10","r":"3"},{"w":"120","n":"10","r":"3"}],"second":[{"w":"120","n":"11","r":"2"},{"w":"120","n":"11","r":"2"},{"w":"120","n":"11","r":"2"}],"fallback":null},{"choices":["T-bar row"],"sizes":[3],"name":"T-bar row","count":3,"min":8,"max":12,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"90","n":"11","r":"2"},{"w":"90","n":"11","r":"2"},{"w":"90","n":"11","r":"2"}],"ready":true,"note":"","goals":[{"w":90,"n":11},{"w":90,"n":11},{"w":90,"n":11}],"week":2,"effort":2,"required":[10,10,10],"priorTop":false,"first":[{"w":"90","n":"10","r":"3"},{"w":"90","n":"10","r":"3"},{"w":"90","n":"10","r":"3"}],"second":[{"w":"90","n":"11","r":"2"},{"w":"90","n":"11","r":"2"},{"w":"90","n":"11","r":"2"}],"fallback":null},{"choices":["Reverse hyper · light"],"sizes":[2,3],"name":"Reverse hyper · light","count":2,"min":10,"max":15,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"25","n":"13","r":"2"},{"w":"25","n":"13","r":"2"}],"ready":true,"note":"","goals":[{"w":25,"n":13},{"w":25,"n":13}],"week":2,"effort":2,"required":[12,12],"priorTop":false,"first":[{"w":"25","n":"12","r":"3"},{"w":"25","n":"12","r":"3"}],"second":[{"w":"25","n":"13","r":"2"},{"w":"25","n":"13","r":"2"}],"fallback":null},{"choices":["Reverse fly"],"sizes":[2,3],"name":"Reverse fly","count":2,"min":12,"max":20,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"15","n":"15","r":"2"},{"w":"15","n":"15","r":"2"}],"ready":true,"note":"","goals":[{"w":15,"n":15},{"w":15,"n":15}],"week":2,"effort":2,"required":[14,14],"priorTop":false,"first":[{"w":"15","n":"14","r":"3"},{"w":"15","n":"14","r":"3"}],"second":[{"w":"15","n":"15","r":"2"},{"w":"15","n":"15","r":"2"}],"fallback":null},{"choices":["Dumbbell curl","Specialty-bar curl"],"sizes":[2,3],"name":"Dumbbell curl","count":2,"min":8,"max":15,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"25","n":"11","r":"2"},{"w":"25","n":"11","r":"2"}],"ready":true,"note":"","goals":[{"w":25,"n":11},{"w":25,"n":11}],"week":2,"effort":2,"required":[10,10],"priorTop":false,"first":[{"w":"25","n":"10","r":"3"},{"w":"25","n":"10","r":"3"}],"second":[{"w":"25","n":"11","r":"2"},{"w":"25","n":"11","r":"2"}],"fallback":null},{"choices":["Farmer carry"],"sizes":[3],"name":"Farmer carry","count":3,"min":20,"max":40,"distance":true,"fixed":false,"assist":false,"step":5,"sets":[{"w":"70","n":"35","r":""},{"w":"70","n":"35","r":""},{"w":"70","n":"35","r":""}],"ready":true,"note":"","goals":[{"w":70,"n":30},{"w":70,"n":30},{"w":70,"n":30}],"week":2,"effort":2,"required":[30,30,30],"priorTop":false,"first":[{"w":"70","n":"30","r":""},{"w":"70","n":"30","r":""},{"w":"70","n":"30","r":""}],"second":[{"w":"70","n":"35","r":""},{"w":"70","n":"35","r":""},{"w":"70","n":"35","r":""}],"fallback":null}]},{"id":"2027-01-08/1/2","date":"2027-01-08","day":2,"level":1,"rows":[{"choices":["Safety-bar squat","Barbell squat"],"sizes":[3],"name":"Safety-bar squat","count":3,"min":6,"max":10,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"185","n":"8","r":"3"},{"w":"185","n":"8","r":"3"},{"w":"185","n":"8","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":6},{"w":null,"n":6},{"w":null,"n":6}],"week":1,"effort":3,"required":[6,6,6],"priorTop":false,"first":[{"w":"185","n":"8","r":"3"},{"w":"185","n":"8","r":"3"},{"w":"185","n":"8","r":"3"}],"fallback":null},{"choices":["Split squat machine"],"sizes":[3],"name":"Split squat machine","count":3,"min":8,"max":12,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"50","n":"10","r":"3"},{"w":"50","n":"10","r":"3"},{"w":"50","n":"10","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":8},{"w":null,"n":8},{"w":null,"n":8}],"week":1,"effort":3,"required":[8,8,8],"priorTop":false,"first":[{"w":"50","n":"10","r":"3"},{"w":"50","n":"10","r":"3"},{"w":"50","n":"10","r":"3"}],"fallback":null},{"choices":["Lying leg curl"],"sizes":[2,3],"name":"Lying leg curl","count":2,"min":10,"max":15,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"70","n":"12","r":"3"},{"w":"70","n":"12","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":10},{"w":null,"n":10}],"week":1,"effort":3,"required":[10,10],"priorTop":false,"first":[{"w":"70","n":"12","r":"3"},{"w":"70","n":"12","r":"3"}],"fallback":null},{"choices":["Back Attack"],"sizes":[3],"name":"Back Attack","count":3,"min":8,"max":12,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"90","n":"10","r":"3"},{"w":"90","n":"10","r":"3"},{"w":"90","n":"10","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":8},{"w":null,"n":8},{"w":null,"n":8}],"week":1,"effort":3,"required":[8,8,8],"priorTop":false,"first":[{"w":"90","n":"10","r":"3"},{"w":"90","n":"10","r":"3"},{"w":"90","n":"10","r":"3"}],"fallback":null},{"choices":["Leg extension"],"sizes":[2,3],"name":"Leg extension","count":2,"min":10,"max":15,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"80","n":"12","r":"3"},{"w":"80","n":"12","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":10},{"w":null,"n":10}],"week":1,"effort":3,"required":[10,10],"priorTop":false,"first":[{"w":"80","n":"12","r":"3"},{"w":"80","n":"12","r":"3"}],"fallback":null},{"choices":["Standing calf raise"],"sizes":[2,3],"name":"Standing calf raise","count":2,"min":10,"max":20,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"120","n":"12","r":"3"},{"w":"120","n":"12","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":10},{"w":null,"n":10}],"week":1,"effort":3,"required":[10,10],"priorTop":false,"first":[{"w":"120","n":"12","r":"3"},{"w":"120","n":"12","r":"3"}],"fallback":null},{"choices":["Sled push"],"sizes":[3],"name":"Sled push","count":3,"min":20,"max":30,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"90","n":"22","r":"3"},{"w":"90","n":"22","r":"3"},{"w":"90","n":"22","r":"3"}],"ready":true,"note":"","goals":[{"w":null,"n":20},{"w":null,"n":20},{"w":null,"n":20}],"week":1,"effort":3,"required":[20,20,20],"priorTop":false,"first":[{"w":"90","n":"22","r":"3"},{"w":"90","n":"22","r":"3"},{"w":"90","n":"22","r":"3"}],"fallback":null}]},{"id":"2027-01-15/1/2","date":"2027-01-15","day":2,"level":1,"rows":[{"choices":["Safety-bar squat","Barbell squat"],"sizes":[3],"name":"Safety-bar squat","count":3,"min":6,"max":10,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"185","n":"9","r":"2"},{"w":"185","n":"9","r":"2"},{"w":"185","n":"9","r":"2"}],"ready":true,"note":"","goals":[{"w":185,"n":9},{"w":185,"n":9},{"w":185,"n":9}],"week":2,"effort":2,"required":[8,8,8],"priorTop":false,"first":[{"w":"185","n":"8","r":"3"},{"w":"185","n":"8","r":"3"},{"w":"185","n":"8","r":"3"}],"second":[{"w":"185","n":"9","r":"2"},{"w":"185","n":"9","r":"2"},{"w":"185","n":"9","r":"2"}],"fallback":null},{"choices":["Split squat machine"],"sizes":[3],"name":"Split squat machine","count":3,"min":8,"max":12,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"50","n":"11","r":"2"},{"w":"50","n":"11","r":"2"},{"w":"50","n":"11","r":"2"}],"ready":true,"note":"","goals":[{"w":50,"n":11},{"w":50,"n":11},{"w":50,"n":11}],"week":2,"effort":2,"required":[10,10,10],"priorTop":false,"first":[{"w":"50","n":"10","r":"3"},{"w":"50","n":"10","r":"3"},{"w":"50","n":"10","r":"3"}],"second":[{"w":"50","n":"11","r":"2"},{"w":"50","n":"11","r":"2"},{"w":"50","n":"11","r":"2"}],"fallback":null},{"choices":["Lying leg curl"],"sizes":[2,3],"name":"Lying leg curl","count":2,"min":10,"max":15,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"70","n":"13","r":"2"},{"w":"70","n":"13","r":"2"}],"ready":true,"note":"","goals":[{"w":70,"n":13},{"w":70,"n":13}],"week":2,"effort":2,"required":[12,12],"priorTop":false,"first":[{"w":"70","n":"12","r":"3"},{"w":"70","n":"12","r":"3"}],"second":[{"w":"70","n":"13","r":"2"},{"w":"70","n":"13","r":"2"}],"fallback":null},{"choices":["Back Attack"],"sizes":[3],"name":"Back Attack","count":3,"min":8,"max":12,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"90","n":"11","r":"2"},{"w":"90","n":"11","r":"2"},{"w":"90","n":"11","r":"2"}],"ready":true,"note":"","goals":[{"w":90,"n":11},{"w":90,"n":11},{"w":90,"n":11}],"week":2,"effort":2,"required":[10,10,10],"priorTop":false,"first":[{"w":"90","n":"10","r":"3"},{"w":"90","n":"10","r":"3"},{"w":"90","n":"10","r":"3"}],"second":[{"w":"90","n":"11","r":"2"},{"w":"90","n":"11","r":"2"},{"w":"90","n":"11","r":"2"}],"fallback":null},{"choices":["Leg extension"],"sizes":[2,3],"name":"Leg extension","count":2,"min":10,"max":15,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"80","n":"13","r":"2"},{"w":"80","n":"13","r":"2"}],"ready":true,"note":"","goals":[{"w":80,"n":13},{"w":80,"n":13}],"week":2,"effort":2,"required":[12,12],"priorTop":false,"first":[{"w":"80","n":"12","r":"3"},{"w":"80","n":"12","r":"3"}],"second":[{"w":"80","n":"13","r":"2"},{"w":"80","n":"13","r":"2"}],"fallback":null},{"choices":["Standing calf raise"],"sizes":[2,3],"name":"Standing calf raise","count":2,"min":10,"max":20,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"120","n":"13","r":"2"},{"w":"120","n":"13","r":"2"}],"ready":true,"note":"","goals":[{"w":120,"n":13},{"w":120,"n":13}],"week":2,"effort":2,"required":[12,12],"priorTop":false,"first":[{"w":"120","n":"12","r":"3"},{"w":"120","n":"12","r":"3"}],"second":[{"w":"120","n":"13","r":"2"},{"w":"120","n":"13","r":"2"}],"fallback":null},{"choices":["Sled push"],"sizes":[3],"name":"Sled push","count":3,"min":20,"max":30,"distance":false,"fixed":false,"assist":false,"step":5,"sets":[{"w":"90","n":"23","r":"2"},{"w":"90","n":"23","r":"2"},{"w":"90","n":"23","r":"2"}],"ready":true,"note":"","goals":[{"w":90,"n":23},{"w":90,"n":23},{"w":90,"n":23}],"week":2,"effort":2,"required":[22,22,22],"priorTop":false,"first":[{"w":"90","n":"22","r":"3"},{"w":"90","n":"22","r":"3"},{"w":"90","n":"22","r":"3"}],"second":[{"w":"90","n":"23","r":"2"},{"w":"90","n":"23","r":"2"},{"w":"90","n":"23","r":"2"}],"fallback":null}]}],"drafts":{},"day":0,"level":1,"maxes":[],"goals":[{"name":"Cybex chest press","start":100,"end":125,"reps":10,"step":5,"level":1}]}
+  const SEED_WEEK_B = '2027-01-11'
+  const DEMO = { name: 'demo member', label: 'Demo Member', pin: '123456' }
+  const now = new Date(), today = new Date(+now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+  const shift = (d, n) => new Date(Date.parse(d) + 86400000 * n).toISOString().slice(0, 10)
+  const monday = d => shift(d, -((new Date(d).getUTCDay() + 6) % 7))
+  const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000)
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) } catch { return null } }
+  const write = s => { try { localStorage.setItem(KEY, JSON.stringify(s)) } catch {} }
+  function seeded() {
+    const delta = days(SEED_WEEK_B, shift(monday(today), -7))
+    const data = JSON.parse(JSON.stringify(SEED))
+    for (const s of data.sessions) { s.date = shift(s.date, delta); s.id = [s.date, s.level, s.day].join('/') }
+    return { label: DEMO.label, pin: DEMO.pin, revision: 0, data, seededFor: monday(today) }
+  }
+  const state = read() || { members: {} }
+  const demo = state.members[DEMO.name]
+  if (!demo || demo.seededFor !== monday(today)) state.members[DEMO.name] = seeded()
+  write(state)
+  const sessions = new Map()
+  const reply = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
+  const realFetch = window.fetch.bind(window)
+  window.fetch = async (url, opts = {}) => {
+    const p = typeof url === 'string' ? url : url.url
+    if (!['/login', '/save', '/logout'].includes(p)) return realFetch(url, opts)
+    const input = JSON.parse(opts.body || '{}')
+    if (p === '/login') {
+      const label = String(input.name || '').trim().replace(/\s+/g, ' '), name = label.toLowerCase(), pin = String(input.pin || '')
+      if (!label || label.length > 80 || !/^\d{6,12}$/.test(pin)) return reply(400, { error: 'Enter your name and a 6\u201312 digit PIN.' })
+      let m = state.members[name]
+      if (input.create && m) return reply(409, { error: 'Name already registered. Sign in or add a middle initial.' })
+      if (input.create) m = state.members[name] = { label, pin, revision: 0, data: { sessions: [], drafts: {}, day: 0, level: 0 } }
+      if (!m || m.pin !== pin) return reply(401, { error: 'Check your name and PIN or create a profile.' })
+      write(state)
+      const id = Math.random().toString(36).slice(2)
+      sessions.set(id, name)
+      return reply(200, { id, label: m.label, revision: m.revision, data: JSON.parse(JSON.stringify(m.data)), pending: false })
+    }
+    const name = sessions.get(input.id)
+    if (!name) return reply(401, { error: 'Sign in again. Your latest edits have not synced.' })
+    if (p === '/logout') { sessions.delete(input.id); return reply(200, {}) }
+    const m = state.members[name]
+    if (input.revision !== m.revision) return reply(409, { error: 'Another tab updated this profile. Copy your latest entries before reloading.' })
+    m.data = input.data; m.revision++; write(state)
+    return reply(200, { revision: m.revision, pending: false })
+  }
+  window.__resetPlannerDemo = () => { try { localStorage.removeItem(KEY) } catch {} ; location.reload() }
+})()
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111212;color:#faf9f4;font:16px/1.5 Arial,sans-serif;color-scheme:dark}main,nav{width:min(940px,92%);margin:auto}nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:16px 0}b,h1,h2,h3,strong{font-family:Impact,'Arial Narrow',sans-serif;font-weight:800;letter-spacing:.01em;text-transform:uppercase}header{background:#070808;border-bottom:1px solid #383838}small,label,p{color:#c2c4c4}small,.tag,label{font-size:13px}.tag{letter-spacing:.17em;font-weight:bold;text-transform:uppercase;color:#ff6957}a{color:inherit}nav a{text-decoration:none}aside{position:relative;isolation:isolate;overflow:hidden;padding:36px 5%;margin:24px 0;border-left:5px solid #ed402d;background:linear-gradient(110deg,#171818 55%,#512721)}aside:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080909 6%,#090909ed 32%,transparent 100%),url(https://www.britsbrothersgym.com/assets/b9998cd4dac15b527e6a0d9dcc4f633747e64dd4-BEN3U3LK.webp) center 42%/cover;filter:grayscale(1)}h1{font-size:clamp(44px,8vw,80px);line-height:.96;letter-spacing:-.03em;margin:14px 0 0}em{color:#ff513c;font-style:normal}h2{font-size:32px;margin:20px 0 0}h3{font-size:21px;margin:0}p{margin:8px 0 14px}button,input,select{font:inherit;color:inherit;background:#1d1f20;border:1px solid #515355;border-radius:4px;padding:10px;min-width:0}button,summary,select{cursor:pointer}button{font-weight:bold}button:hover,select:hover{border-color:#ff6957}button.active,.primary{background:#ed452f;color:#100b09;border-color:#ed452f}input,select{width:100%;display:block}input[type=checkbox]{width:20px;height:20px;accent-color:#ed452f}.grid,.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tabs{grid-template-columns:repeat(5,1fr);margin:18px 0}article,details{background:#1b1c1d;padding:20px;margin:14px 0;border:1px solid #343536;border-radius:6px}summary{font-weight:bold}.row{display:grid;grid-template-columns:32px repeat(3,minmax(0,1fr));gap:8px;align-items:center;margin:6px 0}.check{display:flex;align-items:center;gap:8px;margin-top:12px}.primary{width:100%;padding:15px;text-transform:uppercase}footer{padding:30px 0 55px;color:#bbb;font-size:14px}dialog{width:min(650px,95%);background:#141515;color:white;border:1px solid #555}dialog::backdrop{background:#000b}#warning{color:#ffb49c}strong{color:#ff7968}article select{width:auto;max-width:100%}input:invalid{border-color:#ff6957}@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.grid label:last-child{grid-column:1/-1}.tabs{gap:4px}.tabs button{padding:10px 2px;font-size:14px}article{padding:14px}aside{padding:25px 5%}nav small{display:none}}
+.goal{display:flex;justify-content:space-between;background:#292220;color:#ffad96;padding:7px 10px;border-left:3px solid #ed452f;font-size:14px;margin-top:12px}.weekNav{margin:16px 0}.weekNav button{flex:1}.weekNav button:last-child{background:#ef503b;color:#100b09;border-color:#ef503b}
+#goals{border-left:4px solid #ed452f;background:#202122;padding:16px;margin:14px 0}
+#goals p:last-child{margin-bottom:0}
+#goals table{width:100%;border-collapse:collapse;font-size:14px}
+#goals td,#goals th{text-align:left;padding:8px 4px;border-bottom:1px solid #414242;vertical-align:top}
+#goals th{color:#ff917e}
+#goals td:last-child{text-align:center}
+.tools{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap}.tools button{flex:auto}.panel{padding:18px;border:1px solid #464646;border-top:3px solid #ed452f;background:#171818;margin-bottom:20px}.panel .grid{margin:14px 0}.panel button{margin:5px 0}.panel table{width:100%;text-align:left;font-size:14px}.panel td{padding:6px 0;border-top:1px solid #454545}progress{width:100%;accent-color:#f75a42;margin:12px 0}h3,td,.goal{overflow-wrap:anywhere}article h3{max-width:100%}button:focus-visible,input:focus-visible{outline:2px solid #ff896f}.row{grid-template-columns:44px repeat(3,minmax(0,1fr))}#sync{font-size:13px}aside{padding:24px 5%}h1{font-size:clamp(36px,6vw,60px)}@media(max-width:520px){.tools button{font-size:13px;padding:10px 5px}.panel{padding:10px}.panel article{padding:10px}.goal{font-size:13px}.row input{padding:9px 4px}}
+.focus{margin-top:12px;padding:14px 16px;background:#30211e;border-left:3px solid #ff634c}.focus strong{font-size:20px}.focus p{margin:6px 0 0}.row input[type=number]{font-weight:700;background:#27282a;color:#fff}.row:has(.done:checked) input[type=number]{background:#183127;border-color:#538b75}.done{cursor:pointer}.row small{text-transform:capitalize}
+</style>
+<style>
+/* Demo only: Brits brand (brand/brand.json) over the prototype's own colors and fonts. */
+body{background:#121214;color:#fdfdff;font-family:'Work Sans',sans-serif;padding-top:44px}
+b,h1,h2,h3,strong{font-family:'poster-gothic-atf',Impact,sans-serif;font-weight:700}
+em,.tag{color:#cc1e23}
+button:hover,select:hover{border-color:#cc1e23}
+button.active,.primary,.weekNav button:last-child{background:#cc1e23;color:#fdfdff;border-color:#cc1e23}
+input[type=checkbox]{accent-color:#cc1e23}
+.goal,.focus,#goals{border-left-color:#cc1e23;background:#1c1c1e;color:#fdfdff}
+.panel{border-top-color:#cc1e23;background:#1c1c1e}
+#demoBar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;
+  padding:9px 14px;background:#cc1e23;color:#fdfdff;font:600 13px/1.3 'Work Sans',sans-serif}
+#demoBar b{font-family:'Work Sans',sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:11px}
+#demoBar strong{color:#fdfdff;text-transform:none;font-family:'Work Sans',sans-serif}
+#demoBar button{background:transparent;border:1px solid #fdfdff;color:#fdfdff;padding:3px 10px;font:600 12px 'Work Sans',sans-serif}
+</style>
+<div id="demoBar"><b>Demo</b><span>Sign in as <strong style="font-family:inherit">Demo Member</strong>, PIN <strong style="font-family:inherit">123456</strong>, or create your own profile.</span><span>Everything stays in this browser.</span><button type="button" onclick="__resetPlannerDemo()">Reset demo</button></div>
+<header><nav><a href="https://www.britsbrothersgym.com/"><b>BRITS <em>BROTHERS</em></b> &nbsp; <small>EST. 1994</small></a><button id="historyButton" hidden onclick="historyView()">Training log ↗</button></nav></header>
+<main><aside><div class="tag">Greenville, SC &nbsp; / &nbsp; Strength training</div><h1>WORKOUT<br><em>PLANNER.</em></h1></aside>
+<form id="login"><h2>Member sign-in</h2><p>First visit? Enter your full name, choose a PIN and select Create profile. Use the same details when you return.</p><label>Full name<input name="member" autocomplete="username" maxlength="80" required></label><label>Personal PIN · 6–12 digits<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{6,12}" autocomplete="current-password" required></label><br><button class="primary">Sign in →</button><br><br><button value="create">Create profile</button><p role="alert" id="error"></p><small>Gym staff can review your sign-ins, workouts and notes in Excel.</small></form>
+<section id="planner" hidden><div class="line"><h3 id="member"></h3><button id="logout">Sign out</button></div><p id="sync" role="status"></p><button hidden id="retry">Retry save</button>
+<div class="line"><h3>Set up your session</h3><button id="past">Enter last week</button></div>
+<p id="intro"></p>
+<div class="grid"><label>Training level<select id="level"><option>Foundation</option><option>Build</option><option>Perform</option></select></label><label>Workout date<input type="date" id="date" required></label><label>Previous week<select id="source"><option value="auto">Use my training log</option><option value="fresh">I didn’t train · start fresh</option></select></label></div>
+<div class="line weekNav"><button onclick="moveWeek(-1)">← Previous week</button><button onclick="moveWeek(1)">Next week →</button></div>
+<div id="tabs" class="tabs"></div><div id="warning" role="status"></div><div class="tools">
+<button onclick="showTool('maxPanel')">1RM calculator</button>
+<button onclick="showTool('goalPanel')">Strength goals</button>
+<button id="newLift" onclick="addPreferred()">+ Exercise</button>
+</div>
+<datalist id="names"></datalist>
+<section id="maxPanel" hidden class="panel">
+<h3>Estimated one-rep max</h3>
+<p>Enter your best clean set of 1–10 reps. Use the same equipment and weight convention each time.</p>
+<form id="maxForm">
+<div class="grid">
+<label>Exercise<input name="lift" list="names" required maxlength="80" placeholder="Bench press"></label>
+<label>Weight (lb)<input name="load" type="number" required min="0.01" max="10000" step="any"></label>
+<label>Reps<input name="reps" type="number" required min="1" max="10"></label>
+</div><button class="primary">Calculate max</button></form>
+<div id="maxResult" aria-live="polite"></div>
+<small>Epley estimate · weight × (1 + reps ÷ 30). A single uses the weight lifted. Estimates assume a near-limit set. Reserve reps can make the estimate low.</small>
+<div id="maxHistory"></div>
+</section>
+<section id="goalPanel" class="panel" hidden>
+<h3>Strength goals</h3>
+<p>Choose a working weight you can repeat at 3 RIR for the listed reps. The plan tracks the same reps at heavier weights. A goal counts when you log a set at or above both targets.</p>
+<form id="goalForm">
+<div class="grid">
+<label>Exercise<input name="lift" list="names" required maxlength="80" placeholder="Bench press"></label>
+<label>Starting load (lb)<input name="start" type="number" min="0.01" max="10000" step="any" required></label>
+<label>Target load (lb)<input name="end" type="number" min="0.01" max="10000" step="any" required></label>
+<label>Reps per set<input name="reps" type="number" min="1" max="50" value="5" required></label>
+<label>Load increase (lb)<input name="stepSize" type="number" min="0.01" step="any" max="500" value="5" required></label>
+<label>Training level<select name="mode"><option>Foundation</option><option>Build</option><option>Perform</option></select></label>
+</div><button class="primary">Plan my workouts</button></form>
+<p id="goalError" role="alert"></p><div id="goalList"></div></section>
+<section id="liftPanel" class="panel" hidden>
+<h3 id="liftTitle">Add exercise</h3>
+<p id="where"></p>
+<form id="liftForm"><div class="grid">
+<label>Exercise<input name="lift" list="names" maxlength="80" required placeholder="Your preferred exercise"></label>
+<label>Sets<input name="sets" type="number" min="1" max="15" value="3" required></label>
+<label>Track by<select name="kind"><option value="load">Weight & reps</option><option value="body">Bodyweight</option><option value="assist">Assistance</option><option value="distance">Distance (yards)</option><option value="time">Time (seconds)</option></select></label>
+<label>Minimum per set<input name="low" type="number" min="1" max="100000" value="8" required></label>
+<label>Maximum per set<input name="high" type="number" min="1" max="100000" value="12" required></label>
+<label>Increment (lb)<input name="stepSize" type="number" min="0" step="any" max="500" value="5" required></label>
+<label>Starting load (lb, optional)<input name="initial" type="number" min="0" max="10000" step="any"></label>
+</div><button class="primary">Add to workout</button></form>
+<p role="alert" id="liftError"></p></section>
+<form id="work"></form>
+<footer>Your training log is saved under your member profile. &nbsp; <a href="https://www.britsbrothersgym.com/consultation">Talk to a Brits trainer ↗</a></footer></section></main>
+<dialog id="log"><button onclick="log.close()">Close</button><h2>Training log</h2><div id="entries"></div></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const days=['Push','Pull','Legs','Easy','Rest']
+const plans=[
+['Cybex chest press:2/10/12;Dumbbell overhead press:2/8/12;Machine incline press:2/10/12;Machine lateral raise:2/12/15;Triceps machine:2/10/15;Hands-elevated push-up:3/8/15',
+'Neutral pulldown:2/10/12;T-bar row:2/10/12;Reverse hyper · no plates:2/10/15;Face pull:2/12/15;Cable curl:2/10/15;Dumbbell carry:3/20/30',
+'Goblet squat:2/8/12;Split squat machine:2/8/12;Seated leg curl:2/10/15;Back Attack:2/10/12;Leg extension:2/10/15;Seated calf raise:2/10/15;Backward sled drag:3/20/20'],
+['Cybex chest press:3/8/12;Viking press:3/8/12;Dumbbell incline press:3/8/12;Cable lateral raise|Dumbbell lateral raise:2-3/12/20;Pressdown:2/10/15',
+'Pulldown|Assisted pull-up:3/8/12;T-bar row:3/8/12;Reverse hyper · light:2-3/10/15;Reverse fly:2-3/12/20;Dumbbell curl|Specialty-bar curl:2-3/8/15;Farmer carry:3/20/40',
+'Safety-bar squat|Barbell squat:3/6/10;Split squat machine:3/8/12;Lying leg curl:2-3/10/15;Back Attack:3/8/12;Leg extension:2-3/10/15;Standing calf raise:2-3/10/20;Sled push:3/20/30'],
+['Cybex chest press:3-4/6/10;Barbell overhead press|Viking press:3-4/6/10;Dumbbell incline press|Barbell incline press:3/6/10;Cable lateral raise:2-3/12/20;Pressdown|Overhead extension:2-3/8/15',
+'Pull-up:3-4/5/10;T-bar row|Barbell row:3-4/6/10;Reverse hyper:3/8/15;Reverse fly:2-3/12/20;Curl:3/8/15;Farmer carry:3-4/20/40',
+'Monolift squat:3-4/3/8;Split squat machine:3/6/10;GHD glute-ham raise:3/6/12;Back Attack:3-4/6/10;Leg extension:3/10/15;Standing calf raise|Seated calf raise:3/8/15;Sled push + backward drag:3/20/20']]
+const easy='Cybex chest press;Pulldown|Supported row;Light goblet squat;Seated leg curl|Lying leg curl;Cable curl;Pressdown'.split(';').map(x=>x+':1-2/10/15').join(';')
+const now=new Date(),today=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+function shift(date,n){return new Date(Date.parse(date)+86400000*n).toISOString().slice(0,10)}
+function monday(date){return shift(date,-((new Date(date).getUTCDay()+6)%7))}
+let db={maxes:[],goals:[],sessions:[],drafts:{},level:0,day:0}
+let id='',revision=0,dirty=false,sending=false,timer
+async function api(path,data){
+ const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ const result=await response.json()
+ if(!response.ok)throw Error(result.error||'Connection failed')
+ return result
+}
+function status(pending){
+ $('sync').textContent=pending?'Saved to the gym database. Close Excel to refresh the workbook.':'Synced with the gym database and Excel.'
+}
+function persist(){
+ dirty=true
+
+ $('sync').textContent='Saving…'
+ clearTimeout(timer)
+ timer=setTimeout(flush,240)
+ return true
+}
+async function flush(){
+ if(sending||!dirty||!id)return
+ sending=true
+ dirty=false
+ try{
+  const result=await api('/save',{id,revision,data:db})
+  revision=result.revision
+
+  $('retry').hidden=true
+  if(!dirty)status(result.pending)
+ }catch(error){
+  dirty=true
+  $('sync').textContent='Unsynced edits. '+error.message
+  $('retry').hidden=false
+ }finally{
+  sending=false
+  if(dirty&&$('retry').hidden)flush()
+ }
+}
+$('retry').onclick=flush
+window.onbeforeunload=e=>{if(dirty||sending){e.preventDefault();e.returnValue=''}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
+$('login').onsubmit=async e=>{
+ e.preventDefault()
+ const form=e.target
+ if(form.dataset.busy)return
+ form.dataset.busy='yes'
+ try{
+  const result=await api('/login',{name:form.member.value,pin:form.pin.value,create:e.submitter?.value==='create'})
+  id=result.id
+  revision=result.revision
+  db=result.data
+  db.maxes??=[]
+  db.goals??=[]
+  day=db.day
+  level=$('level').selectedIndex=db.level
+  $('member').textContent=result.label
+  $('planner').hidden=false
+  $('historyButton').hidden=false
+  form.hidden=true
+  form.reset()
+  status(result.pending)
+  render()
+ }catch(error){$('error').textContent=error.message}
+ finally{delete form.dataset.busy}
+}
+$('logout').onclick=async()=>{
+ await flush()
+ while(sending)await new Promise(resolve=>setTimeout(resolve,50))
+ if(dirty)return
+ try{await api('/logout',{id});location.replace('/')}catch(error){$('sync').textContent=error.message}
+}
+if(location.protocol==='file:')$('error').textContent='Double-click Start.cmd in the extracted folder. Use the browser window it opens or the address printed in the server window.'
+const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+let back=false,day=db.day,level=db.level,date=today,rows=[]
+const key=()=>[date,level,day].join('/')
+$('level').selectedIndex=level
+function previous(i,custom){
+ if($('source').value==='fresh'||day>=3)return
+ const matches=db.sessions.filter(s=>s.level===level&&s.day===day&&monday(s.date)===shift(monday(date),-7)).sort((a,b)=>b.date.localeCompare(a.date))
+ for(const session of matches){
+  const prior=custom?session.rows.find(r=>r?.custom&&sameName(r.name,custom.name)&&r.kind===custom.kind&&r.count===custom.count&&r.min===custom.min&&r.max===custom.max):session.rows[i]
+  if(prior)return prior
+ }
+ return null
+}
+function generate(i,spec){
+ const [names,numbers]=spec.split(':'),[counts,min,max]=numbers.split('/'),choices=names.split('|'),sizes=counts.split('-').map(Number)
+ const old=previous(i),draft=structuredClone(db.drafts[key()]?.[i]??db.sessions.find(s=>s.id===key())?.rows[i])
+ const name=draft?.name||old?.name||choices[0],count=draft?.count||old?.count||sizes[0]
+ const distance=/carry|sled/.test(name),fixed=/no plates|Hands-elevated/.test(name),assist=name==='Assisted pull-up'
+ const last=old?.name===name&&old.count===count?old:null
+ return {choices,sizes,name,count,min:+min,max:+max,distance,fixed,assist,last,step:last?.step??5,sets:[],ready:false,note:last?.note||'',...draft,last,fixed,assist,distance}
+}
+function complete(r){return r.sets.length===r.count&&r.sets.every(s=>s.w!==''&&s.n!==''&&(r.distance||s.r!==''))}
+function passed(r){return r&&r.ready&&complete(r)&&r.sets.every((s,j)=>+s.n>=r.min&&(!r.required||+s.n>=r.required[j])&&(r.distance||+s.r>=r.effort))}
+function topped(r){return passed(r)&&r.sets.every(s=>+s.n>=r.max)}
+function weekLabel(week){
+ return level===0?'Week '+week:'Phase '+(week<=2?1:2)+' · Week '+week
+}
+function target(r){
+ const p=r.last,ok=passed(p),week=r.manual||(!p?1:ok?p.week%4+1:p.week)
+ const effort=day===3?4:level===0||week%2?3:2
+ let reason='Choose a manageable load during warm-up.',reference=null,increase=false
+ if(p){
+ reference=p.sets
+ reason='Keep the load. Match your reps or add one within range.'
+ if(!ok){reason='Repeat this step. Hold or reduce the load until all sets feel controlled.';reference=p.fallback||p.sets}
+ else if(level&&week===2){reason='Keep Week 1’s weight. Aim for one more rep per set at 2 RIR. Hold at the top of your range.'}
+ else if(level&&week===3){reference=p.first||p.sets;increase=true;reason=p.first?'Try one increment. Match Week 1 reps.':'Week 1 is missing. Use last week as a guide and hold the load.';increase=!!p.first}
+ else if(level&&week===4){reference=p.second||p.sets;reason=p.second?'Keep Week 3 weight. Match Week 2 reps.':'Keep Week 3 weight and match its reps.'}
+ else if(week===1){increase=topped(p)&&p.priorTop;reason=increase?'Two strong sessions. Try one increment if recovered.':'New block. Keep the last successful load.'}
+ }
+ if(level&&p&&!ok&&week===2&&p.first)reference=p.first
+ if(level&&p&&!ok&&week>=3&&!r.manual){
+  const baseline=week===3?p.first:p.second
+  if(baseline){
+   reference=baseline
+   reason='Repeat Week '+week+'. Match Week '+(week-2)+' reps set by set. Use a manageable load if recovery or technique requires it.'
+  }
+ }
+ if(r.fixed||r.distance||!Number(r.step))increase=false
+ if(r.assist)reason+=" Log assistance in pounds. Less assistance is harder."
+ if(r.fixed)reason='Use no added weight. Keep the movement controlled.'
+ if(r.kind==='time')reason='Log each interval in seconds. Keep your technique steady.'
+ else if(r.distance)reason='Use a smooth, steady load. Stop before posture or grip breaks down.'
+ if(/GHD/.test(r.name))reason+=' Start with bodyweight or assistance.'
+ if(r.custom&&r.fixed)reason='Use bodyweight and controlled repetitions.'
+ if(day===3)reason='Keep this easy. Add a second set only if fresh.'
+ if(r.manual){reason="Record what you lifted.";increase=false}
+ const goals=Array.from({length:r.count},(_,j)=>{
+ let w=p&&!r.manual?+(ok?p.sets:p.fallback||p.sets)[j].w:null
+ if(increase)w=Math.max(0,+(w+(r.assist?-1:1)*Number(r.step)).toFixed(3))
+ let n=Math.min(r.max,Math.max(r.min,Number(reference?.[j].n||r.min)))
+ if(level&&week===2&&p?.first&&!r.manual&&!r.distance){
+  n=Math.min(r.max,Math.max(r.min,Number(p.first[j].n)+1))
+  if(ok)w=Number(p.first[j].w)
+ }
+ if(r.manual||increase&&week===1)n=r.min
+ return {w:r.fixed?0:(w??r.initial??null),n}
+ })
+ return {week,effort,reason,goals,increase}
+}
+function options(values,selected){return values.map(x=>'<option '+(x===selected?'selected':'')+'>'+escapeText(x)+'</option>').join('')}
+function confirmed(r,set){
+ if(set.done!==undefined)return set.done
+ return set.w!==''&&set.n!==''&&(r.distance||set.r!=='')
+}
+function fieldValue(r,j,k,goal){
+ const set=r.sets[j]
+ if(set[k]!==''||set.edited?.includes(k)||back||r.manual)return set[k]
+ return goal??''
+}
+function confirmSet(i,j,box){
+ const r=rows[i],set=r.sets[j]
+ if(box.checked){
+  const inputs=box.closest('.row').querySelectorAll('input[type=number]')
+  for(const input of inputs){
+   if(input.value===''||!input.checkValidity()){
+    box.checked=false
+    input.focus()
+    input.setCustomValidity('Enter a valid result to confirm this set.')
+    input.reportValidity()
+    input.setCustomValidity('')
+    return false
+   }
+  }
+  for(const input of inputs)set[input.dataset.k]=input.value
+ }else{
+  r.ready=false
+  box.closest('article').querySelector('.check input').checked=false
+ }
+ set.done=box.checked
+ saveDraft()
+ return true
+}
+function confirmLift(i,box){
+ if(box.checked){
+  for(const setBox of box.closest('article').querySelectorAll('.done')){
+   if(setBox.checked)continue
+   setBox.checked=true
+   if(!confirmSet(i,Number(setBox.dataset.set),setBox)){
+    box.checked=false
+    return
+   }
+  }
+ }
+ edit(i,'ready',box.checked)
+}
+function card(r,i){
+ const t=target(r),unit=unitFor(r),weight=r.assist?'Assist lb':'Load lb'
+ const input=(j,k,placeholder)=>`<input aria-label="${escapeText(r.name)} set ${j+1} ${k==='w'?weight:k==='r'?'RIR':unit}" type="number" min="${k==='n'?1:0}" step="${k==='n'?1:'any'}" ${k==='r'?'max="10"':''} data-i="${i}" data-j="${j}" data-k="${k}" placeholder="${placeholder}" value="${fieldValue(r,j,k,k==='w'?t.goals[j].w:placeholder)}" ${r.fixed&&k==='w'?'readonly':''}>`
+ const summary=t.goals.map(g=>(g.w===null?'Choose lb':g.w+' lb')+' × '+g.n)
+ return `<article><div class="line"><h3>${r.choices.length>1?'<select aria-label="Exercise variation" onchange="changeLift('+i+',this.value)">'+options(r.choices,r.name)+'</select>':escapeText(r.name)}</h3>${day===3?'Easy':back?'<label>Week logged<select onchange="edit('+i+',\'manual\',+this.value,true)">'+options([1,2,3,4],t.week)+'</select></label>':weekLabel(t.week)+' / 4'}</div>
+ <p>${r.sizes.length>1?'<select aria-label="Set count" onchange="resize('+i+',+this.value)">'+options(r.sizes,r.count)+'</select>':r.count} sets × ${r.min===r.max?r.min:r.min+'–'+r.max} ${unit}${!r.custom&&r.name.includes('Split')?' per side':''}${!r.custom&&r.name.includes('+')?' each direction':''} · ${r.distance?'Steady pace':t.effort+' RIR'}</p>
+ ${r.last?'<small>Last week · '+r.last.sets.map(s=>s.w+' × '+s.n+(r.distance?'':' @ '+s.r+' RIR')).join(' / ')+'</small><br>':''}
+ <strong>${new Set(summary).size===1?summary[0]+' each set':summary.join(' / ')}</strong><p>${t.reason}</p>
+ 
+ ${t.goals.map((g,j)=>'<div class="goal"><span>Set '+(j+1)+' goal</span><b>'+(g.w===null?'Choose load':g.w+' lb'+(r.assist?' assist':''))+' × '+g.n+' '+unit+(r.distance?'':' · '+t.effort+' RIR')+'</b></div><div class="row"><small>Done</small><small>'+weight+'</small><small>'+unit+'</small><small>'+(r.distance?'':'RIR')+'</small></div><div class="row"><input class="done" type="checkbox" aria-label="Confirm set '+(j+1)+'" data-set="'+j+'" '+(confirmed(r,r.sets[j])?'checked':'')+' onchange="confirmSet('+i+','+j+',this)">'+input(j,'w',g.w??'lb')+input(j,'n',g.n)+(r.distance?'':input(j,'r',t.effort))+'</div>').join('')}
+ <label class="check"><input type="checkbox" ${r.ready?'checked':''} onchange="confirmLift(${i},this)">Confirm all sets as shown. My form was clean, I recovered well and had no new or worsening pain.</label>
+ <details ${t.increase?'open':''}><summary>Setup &amp; load options</summary>${r.fixed||r.distance?'':'<label>Smallest available increment (lb, default 5)<input type="number" min="0" step="any" value="'+r.step+'" onchange="edit('+i+',\'step\',Math.max(0,+this.value),true)"></label>'}<label>Machine settings or notes<input value="${escapeText(r.note)}" oninput="edit(${i},'note',this.value)"></label></details>${r.custom?'<button type="button" onclick="removeCustom('+i+')">Remove exercise</button>':''}</article>`
+}
+const normalized=name=>name.trim().replace(/\s+/g,' ').toLowerCase()
+const sameName=(a,b)=>normalized(a)===normalized(b)
+const tidy=n=>Number(n.toFixed(3))
+const unitFor=r=>r.kind==='time'?'sec':r.distance?'yd':'reps'
+const maxForm=$('maxForm'),goalForm=$('goalForm'),liftForm=$('liftForm')
+function showTool(panel,force=false){
+ for(const el of document.querySelectorAll('.panel')){
+  el.hidden=el.id!==panel||(!force&&!el.hidden)
+ }
+ if(panel==='goalPanel'){
+  goalForm.elements.mode.selectedIndex=level
+  showGoals()
+ }
+ if(panel==='maxPanel')showMaxes()
+ if(panel&&!$(panel).hidden)$(panel).scrollIntoView({block:'nearest'})
+}
+function suggestions(){
+ const names=new Set()
+ for(const group of plans.flat()){
+  for(const part of group.split(';'))for(const name of part.split(':')[0].split('|'))names.add(name)
+ }
+ for(const s of db.sessions)for(const r of s.rows)if(r)names.add(r.name)
+ for(const r of [...rows,...db.goals,...db.maxes])names.add(r.name)
+ $('names').innerHTML=[...names].sort().map(name=>'<option value="'+escapeText(name)+'"></option>').join('')
+}
+function estimate(w,n){return n===1?w:Math.round(w*(1+n/30)*10)/10}
+function showMaxes(){
+ $('maxHistory').innerHTML=db.maxes.slice().reverse().map(x=>'<p>'+escapeText(x.name)+' · '+x.date+' · '+x.weight+' lb × '+x.reps+' → <strong>'+x.max+' lb</strong></p>').join('')
+}
+let calculation
+maxForm.oninput=()=>{$('maxResult').replaceChildren()}
+maxForm.onsubmit=e=>{
+ e.preventDefault()
+ const f=maxForm.elements
+ const name=f.lift.value.trim(),weight=+f.load.value,reps=+f.reps.value
+ if(!name){$('maxResult').textContent='Enter an exercise name.';return}
+ const max=estimate(weight,reps)
+ calculation={name,weight,reps,max,date}
+ $('maxResult').innerHTML='<h2>'+max+' lb <em>estimated</em></h2><p>'+[60,70,80,90].map(p=>p+'% · '+tidy(max*p/100)+' lb').join(' &nbsp; / &nbsp; ')+'</p><button onclick="saveMax(this)">Save estimate</button> <button onclick="useEstimate()">Plan a goal</button>'
+}
+function saveMax(button){
+ db.maxes.push(calculation)
+ button.disabled=true
+ button.textContent='Saved'
+ persist()
+ showMaxes()
+ suggestions()
+}
+function useEstimate(){
+ showTool('goalPanel',true)
+ const f=goalForm.elements
+ f.lift.value=calculation.name
+ f.reps.value=calculation.reps
+ f.start.value=''
+ f.start.focus()
+}
+function goalStats(g,sessions){
+ const clean=name=>name.trim().replace(/\s+/g,' ').toLowerCase()
+ let best=0,latest=null,phase=null
+ for(const session of sessions){
+  for(const r of session.rows){
+   if(!r||r.assist||r.fixed||r.distance||clean(r.name)!==clean(g.name))continue
+   const weights=r.sets.filter(s=>+s.n>=g.reps).map(s=>+s.w)
+   if(!weights.length)continue
+   const w=Math.max(...weights)
+   best=Math.max(best,w)
+   if(!latest||session.date>latest.date||(session.date===latest.date&&w>latest.w))latest={date:session.date,w}
+   if(session.level!==g.level||session.day===3||w<g.start||phase?.date>session.date)continue
+   const success=r.ready&&r.sets.every((s,j)=>+s.n>=(r.required?.[j]??r.min)&&+s.r>=r.effort)
+   phase={date:session.date,w,completed:success?r.week:r.week-1}
+  }
+ }
+ const current=Math.max(g.start,best)
+ const jumps=Math.max(0,Math.ceil((g.end-current)/g.step-1e-9))
+ const offset=phase?.w===current?phase.completed:0
+ const alreadyAdded=g.level&&offset>=3?1:0
+ const remaining=best>=g.end?0:4*(jumps+alreadyAdded)+(g.level?-1:1)-offset
+ return {best,current,remaining,latest,jumps,offset,alreadyAdded}
+}
+function showGoals(){
+ $('goalList').innerHTML=db.goals.map((g,i)=>{
+  const {current,remaining,latest,jumps,best,offset,alreadyAdded}=goalStats(g,db.sessions)
+  const progress=Math.min(100,100*(current-g.start)/(g.end-g.start))
+  const schedule=[]
+  for(let k=0;k<Math.min(remaining,8);k++){
+   const week=(k+offset)%4+1
+   const increases=Math.floor((k+offset)/4)+(g.level&&week>=3?1:0)-alreadyAdded
+   const load=tidy(current+g.step*increases)
+   const rir=g.level&&week%2===0?2:3
+   const projectedReps=g.level&&week%2===0?g.reps+1:g.reps
+   const match=g.level&&week===4?' (match actual W2)':''
+   schedule.push('<tr><td>'+(k+1)+' · W'+week+'</td><td>'+load+' lb × '+projectedReps+match+'</td><td>'+rir+'</td></tr>')
+  }
+  const status=remaining?remaining+' projected workouts':'Goal reached'
+  return `<article><h3>${escapeText(g.name)} · ${g.end} lb × ${g.reps}</h3>
+   <progress value="${progress}" max="100"></progress>
+   <strong>${status}</strong><p>${['Foundation','Build','Perform'][g.level]} · Start ${g.start} lb · ${best?'Best logged '+best+' lb':'Waiting for a qualifying set'}${latest?' · Latest '+latest.w+' lb on '+latest.date:''}</p>
+   ${remaining?`<p>${jumps} increases of ${g.step} lb. Based on ${current} lb and ${offset} completed weeks in the current block. Assumes one workout for this lift per week, all readiness checks passed and one increase per block. Repeat weeks extend the timeline. Your workout log controls actual targets.</p>
+   <details><summary>Preview next ${schedule.length} workouts</summary><table><tr><th>Session</th><th>Per set</th><th>RIR</th></tr>${schedule.join('')}</table></details>
+   <button onclick="addPreferred(${i})">Use in workout</button>`:''}
+   <button onclick="removeGoal(${i})">Remove goal</button></article>`
+ }).join('')
+}
+function removeGoal(i){
+ if(!confirm('Remove this goal from your tracker?'))return
+ db.goals.splice(i,1)
+ persist()
+ showGoals()
+}
+goalForm.onsubmit=e=>{
+ e.preventDefault()
+ const f=goalForm.elements
+ const g={name:f.lift.value.trim(),start:+f.start.value,end:+f.end.value,reps:+f.reps.value,step:+f.stepSize.value,level:f.mode.selectedIndex}
+ if(!g.name||g.end<=g.start){
+  $('goalError').textContent='Enter a lift and a target higher than the starting load.'
+  return
+ }
+ $('goalError').textContent=''
+ db.goals.unshift(g)
+ goalForm.reset()
+ f.mode.selectedIndex=level
+ persist()
+ showGoals()
+ suggestions()
+}
+function addPreferred(index){
+ const g=db.goals[index]
+ if(day===4)choose(0)
+ if(g){
+  level=db.level=$('level').selectedIndex=g.level
+  if(day===3)day=db.day=0
+  render()
+  const existing=rows.findIndex(r=>sameName(r.name,g.name))
+  if(existing>=0){
+   showTool('')
+   $('cards').children[existing].scrollIntoView()
+   $('warning').textContent='This lift is already in your workout. Follow its current progression.'
+   return
+  }
+ }
+ liftForm.reset()
+ const f=liftForm.elements
+ f.sets.value=day===3?1:level?3:2
+ if(g){
+  f.lift.value=g.name
+  f.initial.value=goalStats(g,db.sessions).current
+  f.low.value=g.reps
+  f.high.value=g.level?g.reps+1:g.reps
+  f.stepSize.value=g.step
+ }
+ $('where').textContent='Add to '+days[day]+' for '+['Foundation','Build','Perform'][level]+'. This exercise repeats on future workouts of this type.'
+ $('liftError').textContent=''
+ showTool('liftPanel',true)
+ f.lift.focus()
+}
+function customRows(){
+ const saved=db.drafts[key()]||db.sessions.find(s=>s.id===key())?.rows
+ const earlier=Object.entries(db.drafts).filter(([id])=>{
+  const [d,l,s]=id.split('/')
+  return d<date&&+l===level&&+s===day
+ }).sort(([a],[b])=>b.localeCompare(a))[0]?.[1]
+ return (saved||earlier||[]).filter(r=>r?.custom).map(item=>{
+  const {name,kind,count,min,max,step,initial,note,custom}=item
+  const r=saved?structuredClone(item):{name,kind,count,min,max,step,initial,note,custom,sets:[],ready:false,choices:[name],sizes:[count]}
+  r.distance=['time','distance'].includes(kind)
+  r.assist=kind==='assist'
+  r.fixed=kind==='body'
+  r.last=previous(null,r)
+  return r
+ })
+}
+liftForm.onsubmit=e=>{
+ e.preventDefault()
+ const f=liftForm.elements
+ const name=f.lift.value.trim(),kind=f.kind.value,count=+f.sets.value,min=+f.low.value,max=+f.high.value
+ if(!name||min>max||rows.some(r=>sameName(r.name,name))){
+  $('liftError').textContent='Use a unique exercise name and a maximum at least as high as the minimum.'
+  return
+ }
+ const initial=f.initial.value===''?null:+f.initial.value
+ rows.push({custom:true,name,kind,count,min,max,initial,step:+f.stepSize.value,note:'',sets:[],ready:false,choices:[name],sizes:[count]})
+ saveDraft()
+ showTool('')
+ render()
+ saveDraft()
+ $('cards').lastElementChild.scrollIntoView()
+}
+function removeCustom(i){
+ if(!confirm('Remove this exercise from this workout and future plans?'))return
+ rows.splice(i,1)
+ saveDraft()
+ render()
+}
+
+function saveDraft(){db.drafts[key()]=structuredClone(rows.map(r=>{const {last,...rest}=r;const t=target(r);return {...rest,week:t.week,effort:t.effort,goals:t.goals}}));persist()}
+function edit(i,k,value,refresh=false){rows[i][k]=value;saveDraft();if(refresh)renderCards()}
+function resize(i,count){if(count<rows[i].count&&!confirm('Drop extra sets from the draft?'))return renderCards();Object.assign(rows[i],{count,ready:false,sets:rows[i].sets.slice(0,count)});saveDraft();render()}
+function changeLift(i,name){if(rows[i].sets.some(s=>s.n!==''||s.w!=='')&&!confirm('Clear these sets and change exercise?'))return renderCards();Object.assign(rows[i],{name,sets:[],ready:false,note:''});saveDraft();render()}
+function workoutGoals(){
+ if(day===3)return '<h3>Recovery goal</h3><p>Move comfortably for 20–30 minutes. Choose light weights for 10–15 reps and finish with four clean reps left. Start with one set per lift.</p>'
+ const hasHistory=rows.some(r=>r.last)
+ const addingReps=level>0&&rows.some(r=>!r.distance&&r.last?.first&&target(r).week===2&&!r.manual)
+ const prescription=addingReps?'<div class="focus"><strong>Week 2 · Same weight, one more rep</strong><p>For each Week 2 lift, use Week 1’s weight and add one rep per set. Stop with two clean reps left (2 RIR). If you already reached the rep limit, repeat that count.</p></div>':''
+ const heading='<h3>Your prescribed workout</h3>'+prescription+(level===0?'':'<details><summary>Four-week progression · two phases</summary><table><thead><tr><th>Phase / week</th><th>Load and rep goal</th><th>RIR</th></tr></thead><tbody><tr><td>1 / Week 1</td><td>Set your starting load and record reps for every set.</td><td>3</td></tr><tr><td>1 / Week 2</td><td>Keep the same load. Add one rep per set up to the rep limit.</td><td>2</td></tr><tr><td>2 / Week 3</td><td>Use the smallest available increase and match Week 1 reps on each set.</td><td>3</td></tr><tr><td>2 / Week 4</td><td>Keep Week 3’s load and match Week 2 reps on each set.</td><td>2</td></tr></tbody></table></details>')
+ const setup='<p>Use your warm-up sets to find a weight you can control through the full movement. Start near the low end of the rep range. If you have extra reps left beyond the target, try a small increase. If you fall short, go lighter.</p>'
+ const effort=target(rows[0]).effort
+ const explanation='<p><b>RIR means reps in reserve.</b> At '+effort+' RIR, finish your set when you could still do '+effort+' clean reps. For example, after 10 reps you could do '+(10+effort)+' total. Stop at 10.</p>'
+ if(!hasHistory)return heading+'<p>Establish your starting weights for '+days[day].toLowerCase()+' day. Aim for <strong>'+effort+' RIR</strong> on each working set. Log the weight, reps and RIR so next week’s targets reflect today’s results.</p>'+explanation+setup
+ const lines=rows.map(r=>{
+  const plan=target(r)
+  const unit=r.distance?' '+unitFor(r):!r.custom&&r.name.includes('Split')?' reps/side':' reps'
+  const sets=plan.goals.map(g=>{
+   const weight=r.fixed?'No added load':g.w===null?'Choose load':g.w+' lb'+(r.assist?' assist':'')
+   const reps=g.w===null&&r.min!==r.max?r.min+'–'+r.max:g.n
+   return weight+' × '+reps+unit+(!r.custom&&r.name.includes('+')?' each way':'')
+  })
+  const prescription=new Set(sets).size===1?r.count+' sets · '+sets[0]:sets.map((s,i)=>'Set '+(i+1)+' · '+s).join('<br>')
+  return '<tr><td>'+escapeText(r.name)+'<br><small>'+(r.last?weekLabel(plan.week):'Starting lift')+'</small></td><td>'+prescription+'</td><td>'+(r.distance?'—':plan.effort)+'</td></tr>'
+ }).join('')
+ return heading+'<p>Follow the targets below in set order. Adjust any number to match what you actually did.</p><table><thead><tr><th>Exercise</th><th>Weight × reps</th><th>RIR</th></tr></thead><tbody>'+lines+'</tbody></table>'
+}
+function renderCards(){
+ $('goals').innerHTML=workoutGoals()
+ rows.forEach(r=>{while(r.sets.length<r.count)r.sets.push({w:r.fixed?'0':'',n:'',r:''})})
+ $('cards').innerHTML=rows.map(card).join('')
+}
+function render(){
+ $('date').value=date
+ $('past').textContent=back?'Return to today':'Enter last week'
+ $('intro').textContent=back?'Log the actual numbers and block week for each lift. Save to see this week’s targets.':['Start with fewer sets and leave three clean reps in reserve.','Train consistently with a four-week progression.','Use heavier variations and start at the lower set count.'][level]
+ $('tabs').innerHTML=days.map((d,i)=>'<button class="'+(day===i?'active':'')+'" onclick="choose('+i+')">'+d+'</button>').join('')
+ $('liftPanel').hidden=true
+ $('warning').textContent=''
+ $('newLift').hidden=day===4
+ if(day===4){rows=[];suggestions();$('work').innerHTML='<h2>Rest day</h2><p>Rest if ill, unusually exhausted or unable to move normally. Resume the interrupted step when ready. Skip missed volume.</p>';return}
+ rows=(day===3?easy:plans[level][day]).split(';').map((s,i)=>generate(i,s)).concat(customRows())
+ suggestions()
+ const finish=day===0?['Raise the hand support if needed. Rest 60–90 seconds.','Two rounds of floor then hands-elevated push-ups. Aim for 5–10 elevated reps.','Two rounds of feet-elevated, floor, then hands-elevated push-ups. Rest 90 seconds.'][level]+' Stop each variation at the prescribed effort.':day===3?'Keep the session to 20–30 minutes. Rest 60–90 seconds.':'Rest 90–120 seconds between trips.'
+ $('work').innerHTML=`<h2>${days[day]} <em> / </em> ${['Chest, shoulders & triceps','Back, arms & grip','Lower body','Full body'][day]}</h2>
+ <section id="goals"></section><p>${rows.some(r=>r.last)?'Targets use matching lifts from the previous Monday–Sunday week.':'Starting from your level. Choose weights that leave the listed reps in reserve (RIR).'} The fields show your targets. Adjust as needed, then check Done for each completed set. Use 0 for bodyweight and log dumbbells per hand.</p>
+ <details><summary>Warm-up · McGill Big 3</summary><p>Move easily for 3–5 minutes. Hold each position 5–8 seconds, breathing throughout.</p>Modified curl-up × 3, alternating bent legs. Knee side plank and bird dog × 3 per side. Then do 2–4 progressively heavier practice sets on your first lift. Stop for new, sharp or worsening pain.</details>
+ <details><summary>How targets work &amp; when to rest</summary><p>RIR means clean reps left. Rest 2–3 minutes on major lifts and 60–90 seconds on smaller lifts. Keep setup consistent. Ask a trainer about unfamiliar equipment.</p><p>Build and Perform alternate 3, 2, 3, 2 RIR. Week 2 keeps Week 1’s load and targets one more rep per set, capped at the top of the range. Week 3 tests the smallest increase against Week 1 reps. Week 4 holds that weight against Week 2 reps. Foundation stays at 3 RIR. At a new block, an increase is suggested only after two successful sessions at the top of the range.</p>Only increase if recovered and pain-free. Return to the prior load if you miss reps or effort. Repeated declines warrant a trainer review. Easy and rest days pause progression. Leave skipped lifts unchecked.</details>
+ <div id="cards"></div><h3>${day===3?'Recovery':'Finisher'}</h3><p>${finish} ${day===3?'':'Reduce or skip if fatigued.'}</p>${day===0&&level>0?`<label>Push-up rounds · reps by variation<input value="${escapeText(rows[0].rounds||'')}" oninput="edit(0,'rounds',this.value)" placeholder="Round 1 / Round 2"></label><br>`:''}<button class="primary">Save ${back?'last week’s results':'workout'} →</button><button type="button" class="primary" style="margin-top:12px" onclick="moveWeek(1)">Next week →</button><p role="alert" id="message"></p>`
+ renderCards()
+}
+function choose(i){day=i;db.day=i;persist();render()}
+$('level').onchange=e=>{level=db.level=e.target.selectedIndex;persist();render()}
+$('date').onchange=e=>{date=e.target.value||today;render()}
+$('source').onchange=render
+$('past').onclick=()=>{back=!back;date=back?shift(today,-7):today;$('source').value='auto';render()}
+$('work').oninput=e=>{const {i,j,k}=e.target.dataset;if(k)editSet(i,j,k,e.target.value)}
+function editSet(i,j,k,value){
+ const set=rows[i].sets[j]
+ set.done=confirmed(rows[i],set)
+ set[k]=value
+ set.edited??=[]
+ if(!set.edited.includes(k))set.edited.push(k)
+ saveDraft()
+}
+function moveWeek(direction){
+ const destination=shift(date,7*direction)
+ if(direction===1 && day!==4){
+  const entered=rows.some(r=>r.sets.some(s=>confirmed(r,s)||s.edited?.length))
+  if(entered){
+   if(!$('work').reportValidity())return
+   if(!saveWorkout()){
+    $('message').scrollIntoView({block:'center'})
+    return
+   }
+  }
+ }
+ date=destination
+ back=false
+ $('source').value='auto'
+ render()
+ $('warning').textContent=day===4?'Rest day':rows.some(r=>r.last)?'Goals updated for '+date+'. Your targets are filled in. Check Done after each set.':'No matching results from the previous week. Starting targets use your selected level.'
+ $('date').scrollIntoView({block:'center'})
+}
+$('work').onsubmit=e=>{
+ e.preventDefault()
+ if(!saveWorkout())return
+ finishSave()
+}
+function saveWorkout(){
+ const saved=[]
+ for(const r of rows){
+ if(!r.sets.some(s=>confirmed(r,s)||s.edited?.length)) {saved.push(null);continue}
+ if(!r.sets.every(s=>confirmed(r,s))){
+  $('message').textContent='Check Done for each completed set of '+r.name+' or confirm all sets together.'
+  $('message').scrollIntoView({block:'center'})
+  return false
+ }
+ if(!complete(r)){ $('message').textContent='Complete all fields for '+r.name+' or leave the whole lift blank.';return false }
+ const t=target(r),p=r.last
+ const data={...r,goals:t.goals,week:t.week,effort:t.effort,required:back?null:t.goals.map((g,j)=>level&&t.week===2&&p?.first&&!r.distance?Math.min(g.n,Math.max(r.min,+p.first[j].n)):g.n),priorTop:t.week===1&&!p?false:topped(p),first:t.week===1?r.sets:p?.first,second:t.week===2?r.sets:p?.second,fallback:t.increase?p.sets:null}
+ delete data.last
+ saved.push(structuredClone(data))
+ }
+ if(!saved.some(Boolean)){ $('message').textContent='Confirm a completed exercise to save this workout.';return false }
+ const id=key(),existing=db.sessions.find(s=>s.id===id)
+ const actual=items=>items.map(r=>r&&[r.name,r.sets,r.ready,r.note,r.rounds,r.step,r.week])
+ if(existing&&JSON.stringify(actual(existing.rows))===JSON.stringify(actual(saved)))return true
+ if(existing&&!confirm('Replace this date’s saved '+days[day]+' workout at this level?'))return
+ db.sessions=db.sessions.filter(s=>s.id!==id)
+ db.sessions.push({id,date,day,level,rows:saved})
+ saveDraft()
+ showGoals()
+ return true
+}
+function finishSave(){
+ const wasBack=back
+ if(back){back=false;date=shift(date,7);$('source').value='auto';render()}
+ $('warning').textContent=persist()?(wasBack?'Saved. Your next targets are below.':'Workout recorded. Check sync status above.'):'Storage unavailable. Keep this page open.'
+ window.scrollTo(0,0)
+}
+function historyView(){
+ $('entries').innerHTML=db.sessions.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(s=>`<article><h3>${days[s.day]} · ${s.date}</h3>${['Foundation','Build','Perform'][s.level]}${s.rows.filter(Boolean).map(r=>'<p>'+escapeText(r.name)+' · W'+r.week+'<br>'+r.sets.map(x=>x.w+' lb × '+x.n+(r.distance?' '+unitFor(r):' @ '+x.r+' RIR')).join(' / ')+'<br>'+escapeText(r.note)+(r.rounds?" · Push-ups "+escapeText(r.rounds):"")+'</p>').join('')}<button onclick="openSession('${s.id}',0)">Review</button> <button onclick="openSession('${s.id}',7)">Next week →</button></article>`).join('')||'<p>Your saved workouts will appear here.</p>'
+ $('log').showModal()
+}
+function openSession(id,offset){const s=db.sessions.find(x=>x.id===id);date=shift(s.date,offset);level=$('level').selectedIndex=s.level;back=false;$('source').value='auto';$('log').close();choose(s.day);scrollTo(0,0)}
+render()
+</script></html>
+<script>
+// Demo only: no Excel or gym database here, sign-out stays on this page, and the demo login is filled in.
+window.status = () => { document.getElementById('sync').textContent = 'Saved. In this demo your log stays in this browser.' }
+document.getElementById('logout').onclick = async () => { await flush(); try { await api('/logout', { id }) } catch {} ; location.reload() }
+const f = document.getElementById('login'); f.member.value = 'Demo Member'; f.pin.value = '123456'
+for (const el of document.querySelectorAll('#login p, #login small')) {
+  if (/Excel/.test(el.textContent)) el.textContent = 'Demo: profiles and logs are kept in this browser only.'
+}
+</script>

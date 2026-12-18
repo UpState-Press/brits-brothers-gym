@@ -10,7 +10,8 @@
     "optimize:images": "node scripts/optimize-images.mjs",
     "check:trainers": "node scripts/check-trainer-refs.mjs",
     "build:nurture": "python3 nurture/macro/build.py",
-    "test:planner": "node --test planner/spec/*.test.mjs"
+    "test:planner": "node --test planner/spec/*.test.mjs",
+    "build:planner-demo": "node planner/demo/build-demo.mjs"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

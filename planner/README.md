@@ -8,6 +8,7 @@ prototype app and the tests that hold it to that spec.
 | `prototype/` | Josiah's Brits Strength Planner exactly as he sent it (Slack, Dec 17, 2026). One-computer Node server, SQLite, Excel report. Do not edit: it is the reference. |
 | `spec/engine.mjs` | Loads the progression functions straight out of `prototype/Brits-Workout.html` (no copy, no rewrite) and simulates weeks of logged workouts the way the app saves them. |
 | `spec/progression.test.mjs` | One test per PDF rule, each naming its page. |
+| `demo/build-demo.mjs` | Builds `public/planner-demo/index.html`: the prototype running with no server, for showing. Profiles stay in the visitor's browser. Demo Member (PIN 123456) has two weeks of Build history made by the prototype's own code. `npm run build:planner-demo`. |
 
 Run with `npm run test:planner` (Node's built-in test runner, no dependencies).
 
