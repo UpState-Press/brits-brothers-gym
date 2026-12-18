@@ -149,7 +149,7 @@ export function PersonalTrainingPricing() {
             </span>
           </div>
           <p className="text-[#a7a7ad] text-xs uppercase tracking-wider" style={{ fontFamily: "'Work Sans', sans-serif" }}>
-            One Time
+            Then $399/month
           </p>
         </div>
 
