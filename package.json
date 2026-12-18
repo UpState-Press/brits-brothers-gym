@@ -9,7 +9,8 @@
     "build:spa": "vite build",
     "optimize:images": "node scripts/optimize-images.mjs",
     "check:trainers": "node scripts/check-trainer-refs.mjs",
-    "build:nurture": "python3 nurture/macro/build.py"
+    "build:nurture": "python3 nurture/macro/build.py && python3 nurture/plan/build.py",
+    "build:plan-pdf": "node scripts/build-training-plan-pdf.mjs"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

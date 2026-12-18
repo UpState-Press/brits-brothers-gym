@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brits Brothers Training Plan</title>
+<!--
+  Source of public/downloads/brits-brothers-training-plan.pdf.
+  Content: Josiah's "Brits Brothers Training Plan" (Dec 10, 2026). Brand: brand/brand.json.
+  Build: npm run build:plan-pdf. Page numbers and "page N" references fill in at build time,
+  so a section can run onto a second page without breaking the contents list.
+-->
+<style>
+@import url('https://use.typekit.net/flu3mly.css');
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Defaults match brand/brand.json tokens; the script below re-reads brand.json at build time. */
+  --surface: #121214;
+  --surface-alt: #1c1c1e;
+  --text: #fdfdff;
+  --accent: #cc1e23;
+  --display: 'poster-gothic-atf', sans-serif;
+  --body: 'Work Sans', sans-serif;
+  --ink: #121214;
+  --ink-soft: #3a3a3f;
+  --muted-dark: #a7a7ad;
+  --muted-light: #5a5a61;
+  --rule: #e3e3e7;
+  --panel: #f2f2f4;
+}
+@page { size: 8.5in 11in; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: #6b6b70; font-family: var(--body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media print { body { background: none; } }
+@media screen { .page { margin: 0.3in auto; box-shadow: 0 4px 24px rgba(0,0,0,.35); } }
+
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- page frame ---------- */
+.page {
+  width: 8.5in; height: 11in; position: relative; overflow: hidden;
+  background: var(--text); display: flex; flex-direction: column;
+  page-break-after: always; break-after: page;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+
+.hdr { background: var(--surface); color: var(--text); padding: 0.42in 0.62in 0.14in; }
+.hdr-top { display: flex; justify-content: space-between; align-items: center;
+  font: 700 7.5pt var(--body); letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted-dark); }
+.hdr-top .pno { color: var(--accent); font-size: 9pt; letter-spacing: 0.12em; }
+.eyebrow { margin: 0.2in 0 0.04in; font: 700 8.5pt var(--body); letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
+.hdr h1 { margin: 0; font: 700 38pt/1 var(--display); letter-spacing: 0.02em; text-transform: uppercase; color: var(--text); }
+.hdr h1.long { font-size: 30pt; }
+.lede { margin: 0.1in 0 0; font: 500 10.5pt/1.5 var(--body); color: var(--muted-dark); max-width: 6.4in; }
+
+.tear-down { display: block; width: 100%; height: 0.3in; margin-top: -1px; object-fit: fill; }
+.tear-up { display: block; width: 100%; height: 0.42in; margin-bottom: -1px; object-fit: fill; }
+
+.content { flex: 1; overflow: hidden; padding: 0.12in 0.62in 0.08in; color: var(--ink); font: 400 11pt/1.5 var(--body); }
+.content > :first-child { margin-top: 0; }
+
+.ftr { background: var(--surface-alt); color: var(--muted-dark); padding: 0.02in 0.62in 0.3in;
+  display: flex; justify-content: space-between; align-items: baseline;
+  font: 700 7.5pt var(--body); letter-spacing: 0.2em; text-transform: uppercase; }
+.ftr a { color: var(--muted-dark); text-decoration: none; }
+.ftr b { color: var(--accent); font-weight: 700; }
+
+/* ---------- type ---------- */
+h2 { margin: 0.2in 0 0.05in; font: 700 15pt/1.15 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
+h3 { margin: 0.14in 0 0.03in; font: 700 10.5pt var(--body); color: var(--ink); }
+p { margin: 0 0 0.09in; }
+.small { font-size: 9.5pt; color: var(--muted-light); }
+.note { margin-top: 0.16in; padding: 0.1in 0.14in; background: var(--panel); border-left: 3pt solid var(--accent); font-size: 10pt; }
+.panel { margin: 0.14in 0 0.06in; padding: 0.12in 0.16in 0.06in; background: var(--panel); border-left: 3pt solid var(--accent); }
+.panel h2 { margin-top: 0; }
+.panel p { font-size: 10.5pt; }
+.sources { margin-top: 0.14in; font-size: 8.5pt; color: var(--muted-light); }
+.sources a { color: var(--muted-light); }
+.sources span + span::before { content: "  ·  "; }
+ol.checks { margin: 0 0 0.09in; padding-left: 0.24in; }
+ol.checks li { margin-bottom: 0.03in; }
+ul.qs { margin: 0 0 0.09in; padding-left: 0.2in; }
+ul.qs li { margin-bottom: 0.02in; }
+
+/* ---------- tables ---------- */
+table { width: 100%; border-collapse: collapse; margin: 0.08in 0 0.1in; font-size: 10pt; line-height: 1.35; }
+thead th { background: var(--surface); color: var(--text); text-align: left; padding: 0.06in 0.09in;
+  font: 700 7.5pt var(--body); letter-spacing: 0.14em; text-transform: uppercase; }
+tbody td { padding: 0.055in 0.09in; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tbody td:first-child { font-weight: 600; }
+tbody tr:nth-child(even) td { background: #f8f8fa; }
+td .v { display: block; color: var(--muted-light); font-size: 9pt; }
+td .sr { display: block; font-weight: 600; }
+
+/* ---------- cover ---------- */
+.cover .hdr { padding-top: 0.5in; padding-bottom: 0.22in; }
+.cover-mark { display: flex; align-items: center; gap: 0.22in; margin-top: 0.3in; }
+.cover-mark img { width: 1.05in; height: 1.05in; border-radius: 50%; object-fit: cover; }
+.cover .hdr h1 { font-size: 60pt; line-height: 0.92; }
+.cover .eyebrow { margin-top: 0; }
+.toc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.16in; margin: 0.06in 0 0.04in; }
+.toc div { border-top: 3pt solid var(--accent); padding-top: 0.06in; }
+.toc h3 { margin: 0 0 0.04in; font: 700 7.5pt var(--body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted-light); }
+.toc a { display: flex; gap: 0.1in; color: var(--ink); text-decoration: none; font-size: 10.5pt; padding: 0.025in 0; }
+.toc a .n { color: var(--accent); font-weight: 700; min-width: 0.22in; }
+
+/* ---------- warm-up figures ---------- */
+.fig { display: grid; grid-template-columns: 2.85in 1fr; gap: 0.2in; align-items: center; margin: 0.08in 0 0.06in; }
+.fig img { width: 100%; height: auto; display: block; }
+.fig h2 { margin-top: 0; }
+.fig .cue { font-weight: 700; margin-bottom: 0.03in; }
+.fig p { font-size: 10.5pt; margin-bottom: 0.04in; }
+.fig .dose { color: var(--accent); font-weight: 600; }
+
+/* ---------- contact blocks ---------- */
+.cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2in; margin-top: 0.06in; }
+.big { font: 700 22pt var(--display); letter-spacing: 0.03em; color: var(--ink); margin: 0.04in 0; }
+.btn { display: inline-block; background: var(--accent); color: var(--text); text-decoration: none;
+  font: 700 8.5pt var(--body); letter-spacing: 0.2em; text-transform: uppercase; padding: 0.1in 0.18in; margin: 0.04in 0 0.08in; }
+address { font-style: normal; }
+</style>
+</head>
+<body>
+
+<!-- 1 · COVER -->
+<section class="page cover" id="start">
+  <header class="hdr">
+    <div class="hdr-top"><span>Brits Brothers Gym · Greenville, SC</span><span class="pno"></span></div>
+    <div class="cover-mark">
+      <img src="../../src/assets/4094adf8e330be671acfe499d0c85e8a6240fa34.png" alt="">
+      <div>
+        <p class="eyebrow">Brits Brothers</p>
+        <h1>Training Plan</h1>
+      </div>
+    </div>
+    <p class="lede">A practical guide to Push, Pull and Legs at Brits Brothers Gym.</p>
+  </header>
+  <main class="content">
+    <h2>Start at a level you can control</h2>
+    <p>This plan helps you use the gym's specialty equipment, choose an appropriate effort and build strength over time. You do not need to lift heavy to begin. Choose movements you can perform well and keep a record of your sessions.</p>
+    <h2>Your first session</h2>
+    <p>Choose your level on page <a href="#split" data-ref="split"></a>. Learn how to judge effort on page <a href="#rir" data-ref="rir"></a>, then complete the warm-up on page <a href="#warmup" data-ref="warmup"></a>. Start with Push on page <a href="#push" data-ref="push"></a> and work through Pull and Legs in order.</p>
+    <p>Ask a trainer to show you any unfamiliar machine before loading it. Your starting weights should let you finish each set with controlled repetitions still available.</p>
+    <h2>Find what you need</h2>
+    <nav class="toc">
+      <div><h3>Prepare</h3>
+        <a href="#split"><span class="n" data-ref="split"></span>Split and levels</a>
+        <a href="#rir"><span class="n" data-ref="rir"></span>What is RIR</a>
+        <a href="#warmup"><span class="n" data-ref="warmup"></span>Warm-up</a>
+        <a href="#progression"><span class="n" data-ref="progression"></span>Progression details</a></div>
+      <div><h3>Train</h3>
+        <a href="#push"><span class="n" data-ref="push"></span>Push</a>
+        <a href="#pull"><span class="n" data-ref="pull"></span>Pull</a>
+        <a href="#legs"><span class="n" data-ref="legs"></span>Legs</a></div>
+      <div><h3>Keep progressing</h3>
+        <a href="#progress"><span class="n" data-ref="progress"></span>When to progress</a>
+        <a href="#easy"><span class="n" data-ref="easy"></span>Easy and rest days</a>
+        <a href="#trainer"><span class="n" data-ref="trainer"></span>Talk to a trainer</a>
+        <a href="#daypass"><span class="n" data-ref="daypass"></span>Free day pass</a></div>
+    </nav>
+    <p class="note">If you have an injury or a medical restriction, tell your trainer before starting. This is a general training plan; your individual guidance takes priority.</p>
+  </main>
+</section>
+
+<!-- 2 · SPLIT AND LEVELS -->
+<section class="page" id="split" data-eyebrow="Prepare" data-title="Split and levels"
+  data-lede="PPL means Push, Pull and Legs. Complete the workouts in that order and build your week around a schedule you can sustain.">
+  <main class="content">
+    <table>
+      <thead><tr><th style="width:1.3in">Workout</th><th>Main focus</th></tr></thead>
+      <tbody>
+        <tr><td>Push</td><td>Chest, shoulders and triceps</td></tr>
+        <tr><td>Pull</td><td>Back, biceps, grip and posterior chain</td></tr>
+        <tr><td>Legs</td><td>Squat pattern, single-leg work and lower body</td></tr>
+      </tbody>
+    </table>
+    <h2>Choose your starting level</h2>
+    <table>
+      <thead><tr><th style="width:1.3in">Level</th><th>How to choose</th></tr></thead>
+      <tbody>
+        <tr><td>Foundation</td><td>New to lifting, returning after a break, or wanting a gentler start. Usually 2 working sets; stay at 3 RIR.</td></tr>
+        <tr><td>Build</td><td>Comfortable with the movements and training consistently. Usually 3 working sets; use the four-week progression.</td></tr>
+        <tr><td>Perform</td><td>Experienced with heavier training and the chosen equipment. Usually 3-4 working sets; begin at the lower set count.</td></tr>
+      </tbody>
+    </table>
+    <p>Age alone does not determine your level. Older adults can use any level that fits their experience, ability and recovery. You can use Foundation for one exercise and Build for another.</p>
+    <h2>Plan your week</h2>
+    <p>Start with Monday Push, Wednesday Pull and Friday Legs. This trains each main group once a week. A trainer can adjust your schedule toward twice-weekly muscle training as your capacity develops.</p>
+    <p>Experienced option: Push / Pull / Legs / Rest / repeat. Keep the same weekly RIR target across sessions and compare like-for-like workouts. Add rest if Pull leaves your back or hamstrings tired before Legs.</p>
+    <p>Working sets exclude warm-up sets. Rest about 2-3 minutes for major lifts and 60-90 seconds for smaller exercises; take longer if needed to keep your technique.</p>
+    <p class="sources"><span><a href="https://acsm.org/resistance-training-guidelines-update-2026/">Training frequency and individualization, ACSM 2026</a></span></p>
+  </main>
+</section>
+
+<!-- 3 · RIR -->
+<section class="page" id="rir" data-eyebrow="Prepare" data-title="What is RIR"
+  data-lede="RIR means repetitions in reserve: the number of additional clean repetitions you estimate you could do at the end of a set.">
+  <main class="content">
+    <h2>Stop with the target reps still available</h2>
+    <p>At 3 RIR, stop when you believe you could complete three more good reps. At 2 RIR, stop with two left. Those extra reps stay in reserve; you do not perform them to prove your estimate.</p>
+    <table>
+      <thead><tr><th style="width:0.8in">RIR</th><th style="width:1.5in">Approximate RPE</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>4</td><td>6</td><td>About four clean reps left</td></tr>
+        <tr><td>3</td><td>7</td><td>About three clean reps left</td></tr>
+        <tr><td>2</td><td>8</td><td>About two clean reps left</td></tr>
+        <tr><td>1</td><td>9</td><td>About one clean rep left</td></tr>
+        <tr><td>0</td><td>10</td><td>No clean reps left</td></tr>
+      </tbody>
+    </table>
+    <p class="small">RPE means rating of perceived exertion. This comparison uses the resistance-training RIR-based 1-10 scale. It is an estimate, not an exact conversion for every person or every type of exercise.</p>
+    <h2>An example on the Cybex chest press</h2>
+    <p>Your target is 8-12 reps at 3 RIR. You reach 10 reps and estimate you could do three more with the same control and range. Stop and record "10 reps, 3 RIR," along with the weight.</p>
+    <h2>Let technique set the limit</h2>
+    <p>Judge only repetitions you could repeat with the intended range and without help or a major change in posture. If you reach the target effort before the minimum reps, reduce the load. If the top of the range feels easier than prescribed, log it and follow the progression rules.</p>
+    <p>RIR takes practice. Ask a trainer to watch a set and help calibrate your estimate. You do not need to train to failure to learn it.</p>
+    <p class="sources"><span><a href="https://pubmed.ncbi.nlm.nih.gov/27531969/">RIR-based RPE, Helms and colleagues 2016</a></span><span><a href="https://pubmed.ncbi.nlm.nih.gov/26049792/">RIR scale validation, Zourdos and colleagues 2016</a></span></p>
+  </main>
+</section>
+
+<!-- 4 · WARM-UP -->
+<section class="page" id="warmup" data-eyebrow="Prepare" data-title="Warm up with the McGill Big 3"
+  data-lede="Start with 3-5 minutes of easy movement. Then use these short holds to practice trunk control without tiring yourself out.">
+  <main class="content">
+    <div class="fig">
+      <img src="figures/curl-up.png" alt="Modified curl-up: lying on the back, one knee bent, hands under the low back, head and shoulders lifted slightly">
+      <div>
+        <h2>Modified curl up</h2>
+        <p class="cue">One knee bent, one leg straight.</p>
+        <p>Hands support the natural low back curve. Lift head and shoulders slightly; the neck stays long. Keep the low back still. Breathe gently. Lower and reset between holds.</p>
+        <p class="dose">3 holds of 5-8 seconds; alternate the bent leg between holds.</p>
+      </div>
+    </div>
+    <div class="fig">
+      <img src="figures/side-plank-knees.png" alt="Side plank from the knees: forearm under the shoulder, hips lifted, shoulder, hip and knee in one line">
+      <div>
+        <h2>Side plank from the knees</h2>
+        <p class="cue">Shoulder, hip and knee in line.</p>
+        <p>Support on bent knees. Elbow under shoulder. Lift hips. Keep chest forward without rolling. Repeat on the other side.</p>
+        <p class="dose">3 holds per side, 5-8 seconds each. Start with the knee-supported version shown.</p>
+      </div>
+    </div>
+    <div class="fig">
+      <img src="figures/bird-dog.png" alt="Bird dog: on hands and knees, opposite arm and leg reaching away, back flat">
+      <div>
+        <h2>Bird dog</h2>
+        <p class="cue">Opposite arm and leg reach away.</p>
+        <p>Start on hands and knees. Brace first. Reach long, not high, and keep hips level. Keep the back still; do not arch or twist. Return, reset and switch sides.</p>
+        <p class="dose">3 holds per side, 5-8 seconds each. Use one limb at a time if needed.</p>
+      </div>
+    </div>
+    <p>Brace gently before each hold and keep breathing. Relax briefly between holds. Stop if you lose position or feel pain. A trainer can progress the side plank to the feet. These doses are our warm-up prescription.</p>
+    <p><strong>Before lifting:</strong> do 2-4 gradually heavier practice sets for the first major lift, plus extra practice sets for unfamiliar movements. Warm-ups should leave you ready, not fatigued.</p>
+    <p class="sources"><span><a href="https://youtube.com/shorts/C89EKtI8a3o">Watch the Big Three video</a></span><span><a href="https://www.backfitpro.com/designing-back-exercise-from-rehabilitation-to-enhancing-performance/">Technique reference, Stuart McGill, Designing Back Exercise, Figure 5</a></span></p>
+  </main>
+</section>
+
+<!-- 5 · PROGRESSION -->
+<section class="page" id="progression" data-eyebrow="Prepare" data-title="Progression details"
+  data-lede="Use a four-week block. The calendar provides a structure; your form, effort and recovery determine whether an increase is earned.">
+  <main class="content">
+    <h2>Build and Perform</h2>
+    <table>
+      <thead><tr><th style="width:0.7in">Week</th><th style="width:0.9in">Effort</th><th>Weight and rep goal</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>3 RIR</td><td>Choose a working weight. Record every set's reps.</td></tr>
+        <tr><td>2</td><td>2 RIR</td><td>Keep Week 1's weight. Aim to match or improve reps within the range.</td></tr>
+        <tr><td>3</td><td>3 RIR</td><td>Try the smallest weight increase. Aim to match Week 1's reps, set by set.</td></tr>
+        <tr><td>4</td><td>2 RIR</td><td>Keep Week 3's weight. Aim to match Week 2's reps, set by set.</td></tr>
+      </tbody>
+    </table>
+    <p>Weeks 3 and 4 are the heavier pair. Week 4 uses more weight than Week 2, but does not require a second increase above Week 3. If the target is not there, keep or reduce the load and repeat the step.</p>
+    <h2>One set on the Cybex chest press</h2>
+    <table>
+      <thead><tr><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th></tr></thead>
+      <tbody>
+        <tr><td>100 lb × 10<span class="v">3 RIR</span></td><td>100 lb × 11<span class="v">2 RIR</span></td><td>105 lb × 10<span class="v">3 RIR</span></td><td>105 lb × 11<span class="v">2 RIR</span></td></tr>
+      </tbody>
+    </table>
+    <p class="small">Illustration only: your machine increments, starting weight and reps will differ. Keep the number of sets and the exercise setup consistent when comparing sessions.</p>
+    <h2>Foundation and a slower progression</h2>
+    <p>Stay at 3 RIR on every working set for all four weeks, including push-ups. Keep the same weight, adding controlled reps within the range as it becomes easier. Consider a small weight increase after four weeks, only when the readiness checks on page <a href="#progress" data-ref="progress"></a> are met.</p>
+    <p>In the next block, start again at 3 RIR. Keep the last successful weight unless you have earned a further increase. A new block never requires an automatic jump.</p>
+  </main>
+</section>
+
+<!-- 6 · PUSH -->
+<section class="page" id="push" data-eyebrow="Train" data-title="Push"
+  data-lede="Chest, shoulders and triceps. Start with the Cybex chest press and finish with the Brits push-up finisher.">
+  <main class="content">
+    <h2>Make the repetitions count</h2>
+    <p>Use a comfortable pressing range and a stable setup. Keep your body in one line during push-ups. Choose overhead loads you can control.</p>
+    <p class="small">Read down your level's column. Numbers are sets × reps. Foundation stays at 3 RIR; Build and Perform use this week's target.</p>
+    <table>
+      <thead><tr><th style="width:1.45in">Exercise</th><th>Foundation</th><th>Build</th><th>Perform</th></tr></thead>
+      <tbody>
+        <tr><td>Cybex chest press</td><td><span class="sr">2 × 10-12</span></td><td><span class="sr">3 × 8-12</span></td><td><span class="sr">3-4 × 6-10</span></td></tr>
+        <tr><td>Overhead press</td><td>Dumbbell press<span class="sr">2 × 8-12</span></td><td>Viking press<span class="sr">3 × 8-12</span></td><td>Barbell or Viking<span class="sr">3-4 × 6-10</span></td></tr>
+        <tr><td>Incline press</td><td>Machine<span class="sr">2 × 10-12</span></td><td>Dumbbells<span class="sr">3 × 8-12</span></td><td>DB or barbell<span class="sr">3 × 6-10</span></td></tr>
+        <tr><td>Lateral raise</td><td>Machine<span class="sr">2 × 12-15</span></td><td>Cable or DB<span class="sr">2-3 × 12-20</span></td><td>Cable<span class="sr">2-3 × 12-20</span></td></tr>
+        <tr><td>Triceps</td><td>Triceps machine<span class="sr">2 × 10-15</span></td><td>Pressdown<span class="sr">2 × 10-15</span></td><td>Pressdown or overhead extension<span class="sr">2-3 × 8-15</span></td></tr>
+      </tbody>
+    </table>
+    <div class="panel">
+      <h2>Brits push-up finisher</h2>
+      <p><strong>Foundation:</strong> elevated push-ups, 3 × 8-15 at 3 RIR. Place hands on a fixed support; raise the support if needed. Rest 60-90 seconds.</p>
+      <p><strong>Build:</strong> two rounds of floor push-ups, then hands-elevated push-ups. Stop each variation at the week's RIR target. Aim for 5-10 reps on the elevated portion; raise the support or stop sooner if needed.</p>
+      <p><strong>Perform:</strong> two rounds of feet-elevated push-ups, floor push-ups, then hands-elevated push-ups. Finish each variation at the week's RIR target. Rest 90 seconds between rounds.</p>
+    </div>
+    <p class="small">DB = dumbbell. If you are already fatigued, reduce or skip the finisher. Clean pressing comes first.</p>
+  </main>
+</section>
+
+<!-- 7 · PULL -->
+<section class="page" id="pull" data-eyebrow="Train" data-title="Pull"
+  data-lede="Back, rear shoulders, biceps and grip, with controlled posterior-chain work. Choose your horizontal row from your level's column.">
+  <main class="content">
+    <p class="small">Numbers are sets × reps unless a distance is shown. Use the week's RIR target for rep-based work; Foundation stays at 3 RIR.</p>
+    <table>
+      <thead><tr><th style="width:1.45in">Exercise</th><th>Foundation</th><th>Build</th><th>Perform</th></tr></thead>
+      <tbody>
+        <tr><td>Vertical pull</td><td>Neutral pulldown<span class="sr">2 × 10-12</span></td><td>Pulldown or assisted pull-up<span class="sr">3 × 8-12</span></td><td>Pull-up; add load when ready<span class="sr">3-4 × 5-10</span></td></tr>
+        <tr><td>Horizontal row</td><td>T-bar row<span class="sr">2 × 10-12</span></td><td>T-bar row<span class="sr">3 × 8-12</span></td><td>T-bar or barbell row<span class="sr">3-4 × 6-10</span></td></tr>
+        <tr><td>Reverse hyper</td><td>No added plates<span class="sr">2 × 10-15</span></td><td>Light load<span class="sr">2-3 × 10-15</span></td><td>Controlled load<span class="sr">3 × 8-15</span></td></tr>
+        <tr><td>Rear shoulders</td><td>Face pull<span class="sr">2 × 12-15</span></td><td>Reverse fly<span class="sr">2-3 × 12-20</span></td><td>Reverse fly<span class="sr">2-3 × 12-20</span></td></tr>
+        <tr><td>Biceps</td><td>Cable curl<span class="sr">2 × 10-15</span></td><td>DB or specialty-bar curl<span class="sr">2-3 × 8-15</span></td><td>Curl<span class="sr">3 × 8-15</span></td></tr>
+      </tbody>
+    </table>
+    <h2>Reverse hyper Foundation rule</h2>
+    <p>Use no added plates. The machine still has resistance from its moving parts. Ask a trainer to check the setup; use a shorter comfortable range or another movement if it is too demanding. Keep the torso supported and avoid an uncontrolled swing.</p>
+    <p>This is technique practice. Do not add plates simply to reach an RIR target when the unloaded movement feels easy.</p>
+    <div class="panel">
+      <h2>Brits carry finisher</h2>
+      <p><strong>Foundation:</strong> dumbbell carry, 3 × 20-30 yards. <strong>Build:</strong> farmer handles, 3 × 20-40 yards. <strong>Perform:</strong> farmer handles, 3-4 × 20-40 yards.</p>
+      <p>Keep rows controlled without jerking. For carries, finish upright with steady steps and stop before grip or posture fails. RIR does not translate directly to yards. Rest 90-120 seconds between trips.</p>
+    </div>
+  </main>
+</section>
+
+<!-- 8 · LEGS -->
+<section class="page" id="legs" data-eyebrow="Train" data-title="Legs"
+  data-lede="Squat and single-leg work, hamstrings and the posterior chain. Learn each station before increasing the load.">
+  <main class="content">
+    <p class="small">Numbers are sets × reps unless a distance is shown. Start with the lower set count. Use the weekly RIR target; Foundation stays at 3 RIR.</p>
+    <table>
+      <thead><tr><th style="width:1.45in">Exercise</th><th>Foundation</th><th>Build</th><th>Perform</th></tr></thead>
+      <tbody>
+        <tr><td>Squat</td><td>Goblet squat<span class="sr">2 × 8-12</span></td><td>Safety-bar or barbell<span class="sr">3 × 6-10</span></td><td>Monolift squat<span class="sr">3-4 × 3-8</span></td></tr>
+        <tr><td>Split squat machine</td><td>Light<span class="sr">2 × 8-12/side</span></td><td><span class="sr">3 × 8-12/side</span></td><td><span class="sr">3 × 6-10/side</span></td></tr>
+        <tr><td>Hamstring curl</td><td>Seated<span class="sr">2 × 10-15</span></td><td>Lying<span class="sr">2-3 × 10-15</span></td><td>GHD<span class="sr">3 × 6-12</span></td></tr>
+        <tr><td>Back Attack</td><td>Light<span class="sr">2 × 10-12</span></td><td><span class="sr">3 × 8-12</span></td><td><span class="sr">3-4 × 6-10</span></td></tr>
+        <tr><td>Leg extension</td><td><span class="sr">2 × 10-15</span></td><td><span class="sr">2-3 × 10-15</span></td><td><span class="sr">3 × 10-15</span></td></tr>
+        <tr><td>Calf raise</td><td>Seated<span class="sr">2 × 10-15</span></td><td>Standing<span class="sr">2-3 × 10-20</span></td><td>Chosen variation<span class="sr">3 × 8-15</span></td></tr>
+      </tbody>
+    </table>
+    <h2>Get the specialty stations set up</h2>
+    <p>Ask a trainer to demonstrate the split-squat station, Back Attack and monolift setup. Perform uses a GHD glute-ham raise: begin with bodyweight or assistance, then add load only when ready.</p>
+    <div class="panel">
+      <h2>Brits sled finisher</h2>
+      <p><strong>Foundation:</strong> backward sled drag, 3 × 20 yards. <strong>Build:</strong> sled push, 3 × 20-30 yards. <strong>Perform:</strong> 3 rounds of a 20-yard sled push followed by a 20-yard backward drag.</p>
+      <p>Rest 90-120 seconds between trips or rounds. Keep steps and posture controlled. Reduce or skip the finisher if fatigue affects your movement. Choose loads for smooth trips; RIR does not translate directly to distance.</p>
+    </div>
+  </main>
+</section>
+
+<!-- 9 · WHEN TO PROGRESS -->
+<section class="page" id="progress" data-eyebrow="Keep progressing" data-title="How to know when to progress"
+  data-lede="Progressive overload means gradually increasing the training demand as your ability improves. More weight is one tool; repeatable technique and more reps at the same effort also show progress.">
+  <main class="content">
+    <h2>Check these before adding weight</h2>
+    <ol class="checks">
+      <li>Your recent sets meet the prescribed reps with the intended range and stable technique.</li>
+      <li>You finish with the target RIR, without assistance or grinding.</li>
+      <li>You recover well enough to repeat the work and have no new or worsening pain.</li>
+      <li>The progression schedule allows an increase.</li>
+    </ol>
+    <h2>Make the smallest useful change</h2>
+    <p>For Build and Perform, test the smallest available increase in Week 3 and compare with Week 1's reps. For Foundation, wait until the next four-week block and aim to reach the top of the rep range on all sets at 3 RIR in your last two sessions.</p>
+    <p>If the new weight makes you miss the rep target or work harder than prescribed, return to the previous load. If a machine's next increment is too large, keep building controlled reps within the range or ask about a smaller increment. Do not improvise attachments.</p>
+    <h2>Compare like with like</h2>
+    <p>Log your exercise, setup, load, set reps and RIR. Keep your range and rest consistent. Film top working sets from the same angle to track progress, check form and improve your RIR estimates. Compare the footage with how the set felt; video cannot measure RIR exactly.</p>
+    <table>
+      <thead><tr><th style="width:2.3in">What you notice</th><th>Your next step</th></tr></thead>
+      <tbody>
+        <tr><td>Same weight feels easier</td><td>Add reps within the range; wait for the planned load increase.</td></tr>
+        <tr><td>One difficult session</td><td>Hold the load and assess sleep, movement quality and performance.</td></tr>
+        <tr><td>Several sessions going backwards</td><td>Ask a trainer to review recovery, technique and total work.</td></tr>
+      </tbody>
+    </table>
+    <p>Our four-week structure can be adapted to your progress. Consistency matters more than complexity.</p>
+    <p class="sources"><span><a href="https://pubmed.ncbi.nlm.nih.gov/19204579/">Progressive loading principles, ACSM 2009</a></span><span><a href="https://acsm.org/resistance-training-guidelines-update-2026/">Current evidence on training structure, ACSM 2026</a></span></p>
+  </main>
+</section>
+
+<!-- 10 · EASY AND REST DAYS -->
+<section class="page" id="easy" data-eyebrow="Keep progressing" data-title="Easy days and rest days"
+  data-lede="Recovery is part of the plan. Choose the session your body is ready for today, then continue the PPL sequence when you are ready.">
+  <main class="content">
+    <h2>When to reduce the work</h2>
+    <p>Use warm-up performance, movement quality and energy to guide the day. If weights feel unusually heavy but you move well, choose the pump day below. It replaces the hard workout. Rest fully if you feel ill, unusually exhausted or cannot move normally.</p>
+    <p>Beginners often feel sore after unfamiliar work and need time to learn their response. For a familiar exercise, our preferred response is at most mild soreness that settles in roughly a day and a half. This is a coaching guide, not a required target or strict cutoff; no soreness is also fine. Stop for sharp, new or worsening pain.</p>
+    <h2>Optional full body pump day</h2>
+    <p>Use familiar movements for about 20-30 minutes. Do one set per exercise at 4 RIR, with 60-90 seconds between sets. Add a second set only if you feel comfortable and remain fresh.</p>
+    <table>
+      <thead><tr><th>Exercise</th><th style="width:1.1in">Reps</th><th style="width:1.1in">Effort</th></tr></thead>
+      <tbody>
+        <tr><td>Cybex chest press</td><td>10-15</td><td>4 RIR</td></tr>
+        <tr><td>Pulldown or supported row</td><td>10-15</td><td>4 RIR</td></tr>
+        <tr><td>Light goblet squat</td><td>10-15</td><td>4 RIR</td></tr>
+        <tr><td>Seated or lying leg curl</td><td>10-15</td><td>4 RIR</td></tr>
+        <tr><td>Cable curl</td><td>10-15</td><td>4 RIR</td></tr>
+        <tr><td>Triceps pressdown</td><td>10-15</td><td>4 RIR</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Skip any movement that aggravates symptoms. Keep every set smooth. No finishers, heavy carries or strength tests. If you feel worse during the warm-up, take the rest day instead.</p>
+    <h2>If fatigue lasts beyond one day</h2>
+    <p>If performance keeps declining, ask a trainer about fewer sets or a deload. Resume the next PPL workout when ready and repeat the interrupted progression step. Do not make up missed volume.</p>
+    <p class="sources"><span><a href="https://doi.org/10.1186/s40798-023-00633-0">Deload design, Bell and colleagues 2023, expert consensus</a></span></p>
+  </main>
+</section>
+
+<!-- 11 · TALK TO A TRAINER -->
+<section class="page" id="trainer" data-eyebrow="Keep progressing" data-title="Talk to a Brits trainer"
+  data-lede="Bring this plan and your training log. We can help you choose the right starting point and make the equipment feel familiar.">
+  <main class="content">
+    <h2>Make your next session more useful</h2>
+    <p>Ask a trainer to check your machine setup, watch your main lift and help you estimate RIR. If an exercise does not fit your current ability, discuss a variation that trains the same pattern.</p>
+    <h2>Bring a few practical questions</h2>
+    <ul class="qs">
+      <li>Which level should I use for each movement?</li>
+      <li>What should 3 RIR look like on my first set?</li>
+      <li>How should I set up the Cybex, T-bar row and split-squat station?</li>
+      <li>What is the smallest useful weight increase for me?</li>
+      <li>How often should I train given my recovery and schedule?</li>
+    </ul>
+    <div class="panel">
+      <h2>Book a free evaluation</h2>
+      <p>Tell us your goal, your training experience and the days you can train. Mention any pain, restrictions or exercises you are unsure about so the conversation starts in the right place.</p>
+      <a class="btn" data-site="/consultation">Book your free evaluation</a>
+    </div>
+    <div class="cta-row">
+      <div>
+        <h2>Call the gym</h2>
+        <p class="big"><a data-brand="phone-link" style="color:inherit;text-decoration:none"><span data-brand="phone"></span></a></p>
+        <p><a data-site="/trainers">Meet the Brits Brothers trainer team</a></p>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <address><span data-brand="street"></span><br>The Junction<br><span data-brand="cityline"></span></address>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- 12 · FREE DAY PASS -->
+<section class="page" id="daypass" data-eyebrow="Keep progressing" data-title="Free day pass"
+  data-lede="Come experience Brits Brothers and try the equipment from this plan.">
+  <main class="content">
+    <h2>Arrange your visit with the team</h2>
+    <p>Call Brits Brothers and mention the training-plan free day pass. The team will confirm the offer details and arrange your visit before you arrive.</p>
+    <p class="big"><a data-brand="phone-link" style="color:inherit;text-decoration:none"><span data-brand="phone"></span></a></p>
+    <h2>Bring your plan and get started</h2>
+    <p>Bring comfortable training clothes, suitable shoes and water. Show the team which workout you would like to try, and ask for help with any unfamiliar equipment.</p>
+    <p>If you want help choosing your level or starting weights, arrange a free evaluation as well.</p>
+    <a class="btn" data-site="/consultation">Book a free evaluation</a>
+    <h2>Brits Brothers Gym</h2>
+    <address><span data-brand="street"></span><br>The Junction<br><span data-brand="cityline"></span></address>
+    <p><a data-site="/">Visit Brits Brothers online</a></p>
+    <p class="note">Contact the team before visiting to confirm access and availability.</p>
+  </main>
+</section>
+
+<script>
+(async () => {
+  const SITE = 'https://www.britsbrothersgym.com';
+  const UTM = 'utm_source=upstate&utm_medium=pdf&utm_campaign=training-plan';
+  const TEAR_DOWN = '../../src/assets/d15eda18ea41e9b4c6d7c8d24a445decb714d367.png';
+  const TEAR_UP = '../../src/assets/185cb69eec51df2a8ca706e784867b4ab9e15b10.png';
+  let brand = null;
+  try { brand = await (await fetch('../../brand/brand.json')).json(); } catch (e) { document.body.dataset.brandError = String(e); }
+
+  if (brand) {
+    const c = brand.tokens.colors, f = brand.tokens.fonts, r = document.documentElement.style;
+    r.setProperty('--surface', c.surface); r.setProperty('--surface-alt', c.surfaceAlt);
+    r.setProperty('--text', c.text); r.setProperty('--accent', c.accent);
+    r.setProperty('--display', `'${f.display.family}', sans-serif`); r.setProperty('--body', `'${f.body.family}', sans-serif`);
+  }
+  const id = brand ? brand.identity : null;
+  const digits = id ? id.phone.replace(/\D/g, '').slice(-10) : '';
+  const phone = digits ? `(${digits.slice(0,3)}) ${digits.slice(3,6)}-${digits.slice(6)}` : '';
+  const fill = {
+    phone,
+    street: id ? id.address.street : '',
+    cityline: id ? `${id.address.city}, ${id.address.state} ${id.address.zip}` : '',
+  };
+  document.querySelectorAll('[data-brand]').forEach(el => {
+    const k = el.dataset.brand;
+    if (k === 'phone-link') el.href = `tel:+1${digits}`;
+    else el.textContent = fill[k] ?? '';
+  });
+  document.querySelectorAll('[data-site]').forEach(el => { el.href = `${SITE}${el.dataset.site}?${UTM}`; });
+
+  // Header and footer chrome for every page except the cover header.
+  const pages = [...document.querySelectorAll('.page')];
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  for (const p of pages) {
+    if (!p.classList.contains('cover')) {
+      p.insertAdjacentHTML('afterbegin',
+        `<header class="hdr"><div class="hdr-top"><span>Brits Brothers Gym · Training Plan</span><span class="pno"></span></div>` +
+        `<p class="eyebrow">${esc(p.dataset.eyebrow)}</p><h1${p.dataset.title.length > 24 ? ' class="long"' : ''}>${esc(p.dataset.title)}</h1>` +
+        (p.dataset.lede ? `<p class="lede">${esc(p.dataset.lede)}</p>` : '') + `</header>`);
+    }
+    p.querySelector('.hdr').insertAdjacentHTML('afterend', `<img class="tear-down" src="${TEAR_DOWN}" alt="">`);
+    p.insertAdjacentHTML('beforeend',
+      `<img class="tear-up" src="${TEAR_UP}" alt="">` +
+      `<footer class="ftr"><a href="${SITE}/?${UTM}">britsbrothersgym.com</a><span>${esc(phone)}</span><span>Page <b class="pg"></b> of <span class="pt"></span></span></footer>`);
+  }
+  pages.forEach((p, i) => {
+    p.querySelector('.pno').textContent = String(i + 1).padStart(2, '0');
+    p.querySelector('.pg').textContent = i + 1;
+    p.querySelector('.pt').textContent = pages.length;
+  });
+  document.querySelectorAll('[data-ref]').forEach(el => {
+    const t = document.getElementById(el.dataset.ref);
+    el.textContent = t ? pages.indexOf(t.closest('.page')) + 1 : '?';
+  });
+
+  await Promise.all([...document.images].map(img => img.complete ? 0 : new Promise(r => { img.onload = img.onerror = r; })));
+  await document.fonts.ready;
+  // Overflow report: the build fails if any page's content does not fit.
+  window.__overflow = pages.map((p, i) => {
+    const c = p.querySelector('.content');
+    return c.scrollHeight > c.clientHeight + 1 ? { page: i + 1, id: p.id, over: c.scrollHeight - c.clientHeight } : null;
+  }).filter(Boolean);
+  window.__fonts = [...document.fonts].filter(f => f.status === 'loaded').map(f => `${f.family} ${f.weight}`);
+  document.body.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>

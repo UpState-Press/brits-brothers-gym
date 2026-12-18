@@ -3,5 +3,7 @@ dist
 .env
 .env.local
 nurture/macro/preview/
+nurture/plan/preview/
 __pycache__/
 !nurture/macro/dist/
+!nurture/plan/dist/

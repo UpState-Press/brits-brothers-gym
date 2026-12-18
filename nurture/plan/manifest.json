@@ -1,0 +1,30 @@
+[
+  {
+    "n": 1,
+    "day": 0,
+    "name": "UpState Plan 1: Your plan",
+    "subject": "Your Brits training plan",
+    "preheader": "Your Push, Pull and Legs plan, plus where to start."
+  },
+  {
+    "n": 2,
+    "day": 2,
+    "name": "UpState Plan 2: Reps in reserve",
+    "subject": "What 3 reps in reserve feels like",
+    "preheader": "The plan runs on effort, not max weight. Here is how to judge it."
+  },
+  {
+    "n": 3,
+    "day": 5,
+    "name": "UpState Plan 3: The four-week block",
+    "subject": "Week 2: same weight, one more rep",
+    "preheader": "How the four-week block works, and when to add weight."
+  },
+  {
+    "n": 4,
+    "day": 9,
+    "name": "UpState Plan 4: Free evaluation",
+    "subject": "Get your setup checked, on us",
+    "preheader": "A free 30 minute evaluation at the gym. No cost, no contract."
+  }
+]
