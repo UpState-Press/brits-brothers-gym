@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { getPublicSiteOrigin } from '../../config/siteConfig';
 import { SEO } from '../components/SEO';
 import { Resources } from '../components/Resources';
@@ -56,6 +57,10 @@ export function ResourcesPage() {
               Brit&apos;s Brothers Gym 20-Day Nutrition Plan (PDF download)
             </li>
             <li>
+              <strong className="text-[#fdfdff] font-semibold">Training plan:</strong>{' '}
+              our free Push, Pull and Legs plan, built around the equipment on our floor
+            </li>
+            <li>
               <strong className="text-[#fdfdff] font-semibold">Training videos:</strong>{' '}
               instructional tutorials with owner Olly Pierce
             </li>
@@ -68,6 +73,34 @@ export function ResourcesPage() {
         </div>
 
         <Resources includeSectionHeader={false} />
+
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+          <Link
+            to="/training-plan"
+            className="group flex flex-col md:flex-row md:items-center justify-between gap-6 bg-[#1c1c1e] border-l-4 border-[#cc1e23] p-8 hover:bg-[#1c1c1e]/80 transition-colors"
+          >
+            <div>
+              <span
+                className="block text-[#cc1e23] text-xs tracking-[0.3em] uppercase mb-2"
+                style={{ ...bodyStyle, fontWeight: 700 }}
+              >
+                Free download
+              </span>
+              <h2 className="text-[#fdfdff] text-3xl tracking-wider mb-2" style={headingStyle}>
+                THE BRITS BROTHERS TRAINING PLAN
+              </h2>
+              <p className="text-[#a7a7ad] leading-relaxed" style={bodyStyle}>
+                Push, Pull and Legs in three levels, with a four-week progression built around our equipment.
+              </p>
+            </div>
+            <span
+              className="shrink-0 inline-block bg-[#cc1e23] group-hover:bg-[#a8181d] text-[#fdfdff] px-8 py-4 text-sm tracking-[0.2em] uppercase transition-colors"
+              style={{ ...bodyStyle, fontWeight: 700 }}
+            >
+              Get the Plan
+            </span>
+          </Link>
+        </section>
       </div>
     </>
   );

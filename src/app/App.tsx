@@ -16,6 +16,7 @@ import { BodybuildingBlogPage } from './pages/BodybuildingBlogPage';
 import { WeightLossBlogPage } from './pages/WeightLossBlogPage';
 import { ResourcesPage } from './pages/ResourcesPage';
 import { MacroCalculatorPage } from './pages/MacroCalculatorPage';
+import { TrainingPlanPage } from './pages/TrainingPlanPage';
 import { TrainerQuizPage } from './pages/TrainerQuizPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/consultation" element={<ConsultationPage />} />
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/macro-calculator" element={<MacroCalculatorPage />} />
+          <Route path="/training-plan" element={<TrainingPlanPage />} />
           <Route path="/blog/powerlifting.html" element={<PowerliftingBlogPage />} />
           <Route path="/blog/bodybuilding.html" element={<BodybuildingBlogPage />} />
           <Route path="/blog/weight-loss.html" element={<WeightLossBlogPage />} />

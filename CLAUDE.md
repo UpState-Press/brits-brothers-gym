@@ -82,6 +82,7 @@ Every route must exist in App.tsx, prerender-routes.json, AND public/sitemap.xml
 /consultation               Free evaluation form (Formspree + /api/eval-lead)
 /resources                  Resources hub
 /macro-calculator           Macro calculator (Formspree + /api/macro-lead)
+/training-plan              Training plan PDF download (Formspree + /api/plan-lead)
 /blog/powerlifting.html     Legacy SEO authority page (recovered)
 /blog/bodybuilding.html     Legacy SEO authority page (recovered)
 /blog/weight-loss.html      Legacy SEO authority page (recovered)
@@ -141,10 +142,13 @@ Before any trainer change, read "Trainer changes" below.
   - after changing this env var in Vercel, redeploy
   - Formspree emails go to Olly. Every form keeps sending to Formspree.
 - **GHL (GoHighLevel) Brits sub-account:** location `vmfZgRdAoZXbZA38iuln`
-  - `api/macro-lead.js` and `api/eval-lead.js` write contacts and tags to GHL
+  - `api/macro-lead.js`, `api/plan-lead.js` and `api/eval-lead.js` write contacts and tags to GHL
   - token is Vercel env var `GHL_WEBSITE_TOKEN`, **Production only**, so previews never write to Olly's CRM
   - without the token both functions return 204 and do nothing
   - UpState's macro nurture runs in GHL. See `nurture/macro/README.md`
+  - UpState's training plan nurture is drafted in `nurture/plan/` and not in GHL yet. See `nurture/plan/README.md`
+- **Training plan PDF:** `public/downloads/brits-brothers-training-plan.pdf`, built from
+  `content/training-plan/plan.html` with `npm run build:plan-pdf`. See `content/training-plan/README.md`.
 - **Lead source:** `src/lib/leadSource.ts` keeps a 30 day first touch from UTMs. UpState links use
   `utm_source=upstate`. That is how UpState gets credit for evaluations its nurture brings in.
 - **GA4 ID:** G-9TZCZP31QC
@@ -168,7 +172,8 @@ Format: JPG (not SVG — SVG does not preview in iMessage/social)
 ```bash
 npm install
 npm run optimize:images     # run before build if new images were added
-npm run build:nurture       # only if nurture copy or coaches.json changed
+npm run build:nurture       # only if nurture copy or coaches.json changed (builds macro and plan)
+npm run build:plan-pdf      # only if content/training-plan or brand.json changed; commit the PDF
 npm run build               # trainer check + vite build + prerender pipeline
 git add .
 git commit -m "Description"
@@ -291,6 +296,9 @@ Run npm run build and confirm prerender succeeds.
 
 ## Changelog
 
+- v2.1 (2026-12-18, Johnny 5 with Jerry): added /training-plan (gated PDF of Josiah's training
+  plan, rebuilt on brand.json), `api/plan-lead.js`, the drafted plan nurture in `nurture/plan/`,
+  `npm run build:plan-pdf`, a `buttonLabel` prop on ToolGate, and a link band on /resources.
 - v2.0 (2026-10-30, Johnny 5 with Jerry): refreshed routes, redirects, trainers and integrations
   to match the site. Added rules 11 to 14, the "Trainer changes" checklist, the UpState macro
   nurture section, `scripts/check-trainer-refs.mjs` in `npm run build`, and the trainer prompt.

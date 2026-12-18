@@ -57,6 +57,8 @@ export interface ToolGateProps {
   children: ReactNode;
   heading?: string;
   description?: string;
+  /** Submit button text. Defaults to the macro calculator's wording. */
+  buttonLabel?: string;
 }
 
 type Status = 'idle' | 'sending' | 'error';
@@ -68,6 +70,7 @@ export function ToolGate({
   children,
   heading = 'See Your Results',
   description = 'Add your first name and email to see them.',
+  buttonLabel = 'Show My Results',
 }: ToolGateProps) {
   const uid = useId();
   const nameId = `${uid}-name`;
@@ -269,7 +272,7 @@ export function ToolGate({
           }`}
           style={{ fontWeight: 700 }}
         >
-          {sending ? 'Sending...' : 'Show My Results'}
+          {sending ? 'Sending...' : buttonLabel}
         </button>
 
         <div aria-live="polite">
