@@ -34,8 +34,7 @@ Jerry's call).
 
 ## Decisions
 
-- Dec 18, 2026: the free day pass page from Josiah's draft is out. The site sells day passes,
-  and the front desk would have to honor a free one. If Olly approves the offer, restore the page
-  from git history (commit 44a7789e) and its contents link, then rebuild.
+- Dec 18, 2026: the free day pass page stays. Approved by Jerry the same day, after a short time
+  out of the draft. The front desk honors it when someone calls and mentions the training plan.
 - Dec 18, 2026: page 10 adds the long-gap rule the planner uses: more than four weeks away
   starts a new block at Week 1 with the last successful weights.
