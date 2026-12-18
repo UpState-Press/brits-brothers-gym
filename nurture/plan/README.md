@@ -6,9 +6,8 @@ nurture: see `nurture/macro/README.md` for the paste steps and the Quick compose
 
 ## Status
 
-Drafted Dec 18, 2026. **Not in GHL yet.** The workflow below does not exist until a human
-builds it and pastes the four bodies. Until then, downloads from production are tagged in GHL
-and nothing is sent.
+Drafted Dec 18, 2026. **Not in GHL yet.** Build steps: `GHL-SETUP.md` (written for Duncan's
+Johnny). Until the workflow exists, downloads from production are tagged in GHL and nothing is sent.
 
 ## How it is wired
 
