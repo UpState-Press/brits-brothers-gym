@@ -142,8 +142,10 @@ test('p2 · Experienced option: keep the same weekly RIR target across sessions 
   assert.deepEqual(s.map((x) => [x.week, x.effort]), [[1, 3], [1, 3], [2, 2]])
 })
 
-// KNOWN GAP (Dec 18, 2026): the prototype only reads the previous Monday-Sunday week, so one missed
-// week wipes the targets back to Week 1 with blank weights. Marked todo until Josiah decides the rule.
+// DECIDED Dec 18, 2026 (Johnny, on Jerry's call): look back up to four weeks for the last session of the
+// same day and level and resume from it. More than four weeks away starts a new block at Week 1 with the
+// last successful weights. The prototype only reads the previous Monday-Sunday week, so these two stay
+// todo against it; the web engine must pass them.
 test('p10 · After time off, resume and repeat the interrupted step; do not make up missed volume', {
   todo: 'prototype restarts at Week 1 with no weights after a missed week',
 }, () => {
@@ -151,4 +153,18 @@ test('p10 · After time off, resume and repeat the interrupted step; do not make
   const back = s[2]
   assert.notEqual(W(back)[0], null, 'the plan should still know the member\u2019s working weight after a missed week')
   assert.equal(back.week, 3, 'it should pick up at the interrupted step, Week 3')
+})
+
+test('p10 · More than four weeks away: new block at Week 1, 3 RIR, last successful weights', {
+  todo: 'prototype restarts with blank weights',
+}, () => {
+  const s = simulate({ level: LEVEL.Build, day: DAY.Push, weeks: [
+    pass(100, 10), pass(100, 11), pass(105, 10), pass(105, 11),
+    { skip: true }, { skip: true }, { skip: true }, { skip: true }, { skip: true },
+    pass(105, 10),
+  ] })
+  const back = s[4]
+  assert.equal(back.week, 1)
+  assert.equal(back.effort, 3)
+  assert.deepEqual(W(back), [105, 105, 105], 'never blank, never an increase on the way back')
 })
